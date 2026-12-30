@@ -1,0 +1,66 @@
+---
+import SiteLayout from "@components/SiteLayout.astro";
+import { getWorkStatusLabel, works, type Work } from "@data/portfolio";
+import { getTechnology } from "@data/technologies";
+
+export function getStaticPaths() {
+    return works.map((work) => ({ params: { id: work.id }, props: { work } }));
+}
+interface Props { work: Work; }
+const { work } = Astro.props;
+const sections = [
+    { label: "背景", text: work.background },
+    { label: "概要・手法", text: work.description },
+    { label: "担当", text: work.contribution },
+    { label: "成果", text: work.results },
+].filter((item) => item.text);
+---
+<SiteLayout title={work.title} description={work.summary}>
+    <a class="back-link" href="/portfolio/">← すべての制作物</a>
+    <header class="page-title">
+        <p class="meta">{[work.category, work.period, work.status !== "published" ? getWorkStatusLabel(work) : undefined].filter(Boolean).join(" · ")}</p>
+        <h1>{work.title}</h1>
+        <p class="lead">{work.summary}</p>
+    </header>
+    {sections.map((section, i) => (
+        <section class="section" aria-labelledby={`detail-${i}`}>
+            <h2 id={`detail-${i}`}>{section.label}</h2>
+            <p class="section-body">{section.text}</p>
+        </section>
+    ))}
+    {work.publications?.length ? (
+        <section class="section" aria-labelledby="publications-title">
+            <h2 id="publications-title">公開論文</h2>
+            <ul class="section-body plain-list">
+                {work.publications.map((publication) => (
+                    <li class="list-row">
+                        <h3>{publication.title}</h3>
+                        <p>{publication.authors.join(", ")}</p>
+                        <p>{publication.venue}</p>
+                        <p>{publication.publishedAt}</p>
+                        {publication.links?.length ? (
+                            <ul class="inline-links">{publication.links.map((link) => <li><a href={link.url}>{link.label ?? link.type} <span aria-hidden="true">↗</span></a></li>)}</ul>
+                        ) : null}
+                    </li>
+                ))}
+            </ul>
+        </section>
+    ) : null}
+    {work.technologies.length > 0 && (
+        <section class="section" aria-labelledby="technology-title">
+            <h2 id="technology-title">使用技術</h2>
+            <p class="section-body">{work.technologies.map((id) => getTechnology(id).name).join("、")}</p>
+        </section>
+    )}
+    {work.links?.length ? (
+        <section class="section" aria-labelledby="links-title">
+            <h2 id="links-title">関連リンク</h2>
+            <ul class="section-body inline-links">{work.links.map((link) => <li><a href={link.url}>{link.label ?? link.type} <span aria-hidden="true">↗</span></a></li>)}</ul>
+        </section>
+    ) : null}
+</SiteLayout>
+<style>
+    .back-link { font-size: .91rem; display: inline-block; margin-bottom: 20px; }
+    .meta { color: var(--secondary); font-size: .85rem; margin-bottom: 9px; }
+    .section-body { max-width: 680px; }
+</style>
