@@ -18,6 +18,12 @@ export const linkEntries = [
         destination: "https://tech.n-island.dev/",
     },
     {
+        slug: "qiita",
+        label: "Qiita",
+        description: "技術記事を公開しています。",
+        destination: "https://qiita.com/N-Island",
+    },
+    {
         slug: "atcoder",
         label: "AtCoder",
         description: "AtCoderのプロフィールです。",

@@ -1,22 +1,22 @@
 ---
 import SiteLayout from "@components/SiteLayout.astro";
-import { getFeaturedWorks, works, type WorkCategory } from "@data/portfolio";
-const groups: { id: string; category: WorkCategory; label: string }[] = [
-    { id: "research", category: "Research", label: "Research" },
-    { id: "team", category: "Team Projects", label: "Team Projects" },
-    { id: "software", category: "Software", label: "Software" },
-    { id: "other", category: "Other", label: "Other" },
+import { getFeaturedWorks, getListedWorks, workCategoryLabels, works, type WorkCategory } from "@data/portfolio";
+const groups: { id: string; category: WorkCategory }[] = [
+    { id: "research", category: "Research" },
+    { id: "team", category: "Team Projects" },
+    { id: "software", category: "Software" },
+    { id: "other", category: "Other" },
 ];
 const selectedIds = new Set(getFeaturedWorks().map((work) => work.id));
 ---
-<SiteLayout title="Works" description="研究、共同制作、個人開発の一覧。">
+<SiteLayout title="Works" description="研究、チーム制作、個人開発の一覧。">
     <h1 class="page-title">Works</h1>
     {groups.map((group) => {
-        const items = works.filter((work) => work.category === group.category)
+        const items = getListedWorks().filter((work) => work.category === group.category)
             .sort((a, b) => Number(selectedIds.has(b.id)) - Number(selectedIds.has(a.id)));
         return items.length > 0 && (
             <section class="section" id={group.id} aria-labelledby={`${group.id}-title`}>
-                <h2 id={`${group.id}-title`}>{group.label}</h2>
+                <h2 id={`${group.id}-title`}>{workCategoryLabels[group.category]}</h2>
                 <ul class="plain-list section-body">
                     {items.map((work) => (
                         <li class="list-row" id={`work-${work.id}`}>
@@ -31,10 +31,14 @@ const selectedIds = new Set(getFeaturedWorks().map((work) => work.id));
             </section>
         );
     })}
+    {/* 一覧から外した作品も旧ハッシュURLからのアクセスは維持する。 */}
+    {works.filter((work) => work.listed === false).map((work) => (
+        <div hidden id={`work-${work.id}`}><a href={`/portfolio/${work.id}/`} data-work-detail>{work.title}</a></div>
+    ))}
 </SiteLayout>
 <script>
     // 旧 /portfolio/#work-... への直リンクを、新しい詳細ページへつなぐ。
-    // JS無効時も同じIDの一覧項目に到達し、そのリンクから詳細を開ける。
+    // 一覧掲載中の作品はJS無効時も同じIDの項目から詳細を開ける。
     function openLegacyWork() {
         const hash = window.location.hash.slice(1);
         if (!hash.startsWith("work-")) return;

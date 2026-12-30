@@ -11,6 +11,11 @@ export const technologies = [
         category: "Language",
     },
     {
+        id: "transformers",
+        name: "Transformers",
+        category: "Library",
+    },
+    {
         id: "flask",
         name: "Flask",
         category: "Framework",

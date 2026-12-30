@@ -1,11 +1,6 @@
 ---
 import SiteLayout from "@components/SiteLayout.astro";
-import { activities, hobbies, profile, timeline } from "@data/about";
-const lab = timeline.find((entry) => entry.title === profile.laboratory);
-const groups = [
-    { title: "学歴", entries: timeline.filter((entry) => entry.section === "Education") },
-    { title: "研究経験", entries: timeline.filter((entry) => entry.section === "Experience") },
-];
+import { activities, hobbies, internships, laboratory, profile, timeline } from "@data/about";
 const history = activities.filter((item) => item.title !== "個人開発・Web制作");
 ---
 <SiteLayout title="About" description="プロフィール、経歴、活動、趣味。">
@@ -16,32 +11,33 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
             <div>
                 <h2>{profile.name} <span class="roman">{profile.nameEn}</span></h2>
                 <p class="affiliation">{profile.affiliation}</p>
-                <p>{lab?.links?.[0] ? <a href={lab.links[0].url}>{profile.laboratory}</a> : profile.laboratory}</p>
+                <p><a href={laboratory.url} target="_blank" rel="noopener noreferrer">{laboratory.name}</a> <span class="lab-period">{laboratory.since} 〜</span></p>
             </div>
         </div>
     </div>
     <section class="section" aria-labelledby="timeline-title">
-        <h2 id="timeline-title">経歴</h2>
-        <div class="section-body">
-            {groups.map((group) => (
-                <section class="timeline-group">
-                    <h3>{group.title}</h3>
-                    <ol class="plain-list">
-                        {group.entries.map((entry) => (
-                            <li class="list-row timeline-row">
-                                <span class="date">{entry.period}</span>
-                                <div>
-                                    <h4>{entry.title}</h4>
-                                    {entry.organization && <p>{entry.organization}</p>}
-                                    <p>{entry.description}</p>
-                                    {entry.links?.length ? <ul class="inline-links">{entry.links.map((link) => <li><a href={link.url}>{link.label}</a></li>)}</ul> : null}
-                                </div>
-                            </li>
-                        ))}
-                    </ol>
-                </section>
+        <h2 id="timeline-title">学歴</h2>
+        <ol class="section-body plain-list">
+            {timeline.map((entry) => (
+                <li class="list-row timeline-row">
+                    <span class="date">{entry.period}</span>
+                    <div>
+                        <h3>{entry.title}</h3>
+                        {entry.organization && <p>{entry.organization}</p>}
+                        <p>{entry.description}</p>
+                        {entry.links?.length ? <ul class="inline-links">{entry.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}</ul> : null}
+                    </div>
+                </li>
             ))}
-        </div>
+        </ol>
+    </section>
+    <section class="section" aria-labelledby="internships-title">
+        <h2 id="internships-title">インターン</h2>
+        <ul class="section-body plain-list">
+            {internships.map((item) => (
+                <li class="list-row"><h3>{item.title}</h3><p>{item.description}</p></li>
+            ))}
+        </ul>
     </section>
     <section class="section" aria-labelledby="activities-title">
         <h2 id="activities-title">活動</h2>
@@ -53,7 +49,7 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
                         <div>
                             <h3>{item.title}</h3>
                             <p>{item.description}</p>
-                            {item.links?.length ? <ul class="inline-links">{item.links.map((link) => <li><a href={link.url}>{link.label}</a></li>)}</ul> : null}
+                            {item.links?.length ? <ul class="inline-links">{item.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}</ul> : null}
                         </div>
                     </li>
                 ))}
@@ -76,9 +72,7 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
     .roman { display: inline-block; margin-left: 8px; font-size: 1rem; color: var(--secondary); font-weight: 400; }
     .identity p { margin-top: 6px; font-size: .94rem; }
     .affiliation { color: var(--secondary); }
-    .timeline-group + .timeline-group { margin-top: 26px; }
-    .timeline-group > h3 { margin-bottom: 14px; }
+    .lab-period { margin-left: 8px; color: var(--secondary); font-variant-numeric: tabular-nums; }
     .timeline-row { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 14px; }
-    h4 { font-size: 1.04rem; }
     @media (max-width: 540px) { .timeline-row { grid-template-columns: 1fr; gap: 5px; } .identity { gap: 13px; } .identity img { width: 60px; height: 60px; } }
 </style>

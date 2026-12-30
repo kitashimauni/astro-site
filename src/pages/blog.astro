@@ -12,9 +12,9 @@ const blogs = [
     <ul class="plain-list blog-list">
         {blogs.map((blog) => (
             <li class="list-row">
-                <h2><a href={blog.destination}>{blog.label} <span aria-hidden="true">↗</span></a></h2>
+                <h2><a href={blog.destination} target="_blank" rel="noopener noreferrer">{blog.label} <span aria-hidden="true">↗</span></a></h2>
                 <p>{blog.description}</p>
-                {blog.repository && <ul class="inline-links"><li><a href={blog.repository.url}>ソースコード（GitHub）</a></li></ul>}
+                {blog.repository && <ul class="inline-links"><li><a href={blog.repository.url} target="_blank" rel="noopener noreferrer">ソースコード（GitHub）</a></li></ul>}
             </li>
         ))}
     </ul>

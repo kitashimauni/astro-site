@@ -3,12 +3,12 @@ import Head from "@components/util/Head.astro";
 import Header from "@components/Header.astro";
 import Footer from "@components/util/Footer.astro";
 import "@styles/default.css";
-interface Props { title: string; description: string; mainClass?: string; }
-const { title, description, mainClass } = Astro.props;
+interface Props { title: string; description: string; mainClass?: string; noindex?: boolean; }
+const { title, description, mainClass, noindex } = Astro.props;
 ---
 <!doctype html>
 <html lang="ja">
-    <Head title={title} description={description} />
+    <Head title={title} description={description} noindex={noindex} />
     <body>
         <Header />
         <main id="main-content" class:list={["site-width", "site-main", mainClass]} tabindex="-1">

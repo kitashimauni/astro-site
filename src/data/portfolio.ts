@@ -14,6 +14,13 @@ export const workCategories = [
 
 export type WorkCategory = (typeof workCategories)[number];
 
+export const workCategoryLabels: Record<WorkCategory, string> = {
+    Research: "Research",
+    Software: "Personal Projects",
+    "Team Projects": "Team Projects",
+    Other: "Other",
+};
+
 // record-only: 紹介文のみ公開し、作品本体の公開や完成・配布を主張しない制作実績。
 export const workStatuses = ["published", "in-development", "archived", "record-only"] as const;
 
@@ -80,6 +87,10 @@ export interface Work {
     publications?: Publication[];
     availability: WorkAvailability;
     featured?: boolean;
+    /** 一覧とHomeから外し、既存URLからの直接アクセスのみ維持する。 */
+    listed?: boolean;
+    /** 本人の振り返り・感想。空なら詳細ページに表示しない。 */
+    comment?: string;
 }
 
 export const getWorkStatusLabel = (
@@ -107,6 +118,7 @@ export const getWorkStatusLabel = (
 export const works: Work[] = [
     {
         id: "kitashima-dev",
+        listed: false,
         title: "kitashima.dev",
         summary:
             "Astroで構築している個人サイト。プロフィール、ブログ、制作物をまとめています。",
@@ -145,7 +157,7 @@ export const works: Work[] = [
             "自律エージェント間の相互作用である自動交渉におけるLLMの活用は、まだ十分に進んでいません。",
         description:
             "LLMをメタ戦略家として位置づけ、その能力に応じて外部の明示的な交渉戦略ツールを選択・実行するエージェントを提案しています。時間依存戦略とTit-for-Tat戦略などを利用します。",
-        contribution: "公開論文の著者として、研究成果を共著しました。",
+        contribution: "筆頭著者として研究成果をまとめ、AAAI-26 Student Abstractでポスター発表を行いました。",
         results:
             "ベースライン（最新のLLM交渉者）と比較して、平均効用が約16%高い結果を報告しています。",
         publications: [
@@ -181,19 +193,37 @@ export const works: Work[] = [
         },
     },
     {
+        id: "argument-mining",
+        featured: true,
+        title: "議論マイニング",
+        summary: "大規模言語モデルを用いて文章から議論の構造を抽出する研究。",
+        category: "Research",
+        period: "2024.04–2025.01",
+        status: "record-only",
+        technologies: ["python", "transformers"],
+        topics: ["議論マイニング", "自然言語処理", "大規模言語モデル"],
+        description:
+            "文章中の主張や根拠などの議論要素と、それらの関係を抽出する研究に学部時代に取り組みました。構造をテキスト生成として表すTANLの枠組みを用い、Llama 3をQLoRAでファインチューニングする手法を検討しました。",
+        contribution: "手法の検討、モデルの学習・実装、評価を担当しました。",
+        availability: {
+            repository: "none",
+            demo: "none",
+        },
+    },
+    {
         id: "spell-rush",
         title: "SPELL RUSH",
         summary:
-            "魔法の杖を使って対戦するゲーム。2025年度農工祭に向けてMCCで共同制作。",
+            "魔法の杖を使って対戦するゲーム。2025年度農工祭に向けてMCCでチーム制作。",
         category: "Team Projects",
         period: "2025",
         status: "record-only",
         technologies: ["unity", "csharp", "extenject", "unitask", "r3", "netcode-for-gameobjects"],
         topics: ["ゲーム制作", "マルチプレイ", "魔法対戦"],
         description:
-            "魔法の杖を選んで、魔法を使う対戦ゲームです。",
+            "Joy-Conを魔法の杖に見立て、振って魔法を撃ち合う対戦ゲームです。",
         contribution:
-            "Unity側のモデル取得・ゲームへの読み込み、タイトル画面のUIと状態管理、設定・依存関係の管理、魔法の処理やネットワーク同期の改善を担当しました。",
+            "Unity側のモデル取得・ゲームへの読み込み、タイトル画面のUIと状態管理、設定・依存関係の管理、魔法の処理やネットワーク同期の改善を担当し、チームメンバーの開発もサポートしました。",
         availability: {
             repository: "private",
             demo: "none",
@@ -203,7 +233,7 @@ export const works: Work[] = [
         id: "ricoshot",
         title: "RicoShot",
         summary:
-            "跳ね返るグミを投げ合うマルチプレイシューティングゲーム。2024年度農工祭に向けてMCCで共同制作。",
+            "跳ね返るグミを投げ合う4対4のマルチプレイシューティングゲーム。2024年度農工祭に向けてMCCでチーム制作。",
         category: "Team Projects",
         period: "2024",
         status: "published",
@@ -211,11 +241,11 @@ export const works: Work[] = [
         technologies: ["unity", "csharp", "extenject", "netcode-for-gameobjects", "supabase", "unitask", "r3"],
         topics: ["ゲーム制作", "マルチプレイ", "シューティング"],
         description:
-            "Webで作成したキャラクターをゲーム内に反映し、対戦を楽しめるゲームです。Unity側はサーバー・クライアント構成で動作します。",
+            "Webで作成したキャラクターをゲーム内に反映して対戦するゲームです。Unity側はサーバー・クライアント構成で動作し、サーバーが対戦フィールドを管理します。",
         contribution:
             "Unity側のゲーム基盤・マルチプレイ処理、ゲーム中の状態管理、弾の同期、Supabaseとの連携、スコア・キャラクター表示などの設計・実装を担当しました。",
         results:
-            "MCCの共同制作物として2024年度農工祭に出展。",
+            "2024年度農工祭に出展。",
         links: [
             {
                 type: "GitHub",
@@ -227,11 +257,6 @@ export const works: Work[] = [
                 label: "Web側リポジトリ",
                 url: "https://github.com/tuatmcc/SchoolFestival2024_Frontend",
             },
-            {
-                type: "Reference",
-                label: "チームメンバーの制作記録",
-                url: "https://blog.ojii3.dev/2025-02-06-0",
-            },
         ],
         availability: {
             repository: "public",
@@ -242,20 +267,25 @@ export const works: Work[] = [
         id: "who-is",
         featured: true,
         title: "Who is?",
-        summary: "カメラ映像に顔認識でプロフィールを重ねて表示するWebアプリ。MCCで共同制作。",
+        summary: "カメラ映像に顔認識でプロフィールを重ねて表示するWebアプリ。MCCでチーム制作。",
         category: "Team Projects",
         period: "2024",
         status: "record-only",
         technologies: ["python", "flask", "amazon-rekognition", "supabase"],
         topics: ["顔認識", "Webアプリ"],
-        description: "プロフィールと顔写真を登録し、カメラ越しに相手の名前などを表示するアプリです。",
-        contribution: "バックエンドのユーザー情報API、Supabase連携、顔検出・顔照合処理などの実装を担当しました。",
+        description: "プロフィールと顔写真を登録し、カメラ映像に映った人物の名前、SNSアイコン、自己紹介などを重ねて表示するアプリです。",
+        contribution: "Python・Flaskによるバックエンドを主に担当し、Amazon Rekognitionを用いた顔の登録・照合機能、Supabaseを用いたプロフィール情報の管理・取得APIを実装しました。",
         results: "チームとして技育展2024の決勝大会で発表。",
         links: [
             {
                 type: "Reference",
                 label: "技育展2024 決勝大会の公式記録",
                 url: "https://note.supporterz.jp/n/n7e84e3fc0128",
+            },
+            {
+                type: "Reference",
+                label: "技育展2024 発表動画",
+                url: "https://youtu.be/xRYd8dV40Ic?t=11124",
             },
         ],
         availability: {
@@ -267,7 +297,7 @@ export const works: Work[] = [
         id: "be-a-bachelor",
         title: "Be A Bachelor",
         summary:
-            "単位を集めて留年を回避するゲーム。2024年度新歓・工学部祭に向けてMCCで共同制作。",
+            "単位を集めて留年を回避するゲーム。2024年度新歓・工学部祭に向けてMCCでチーム制作。",
         category: "Team Projects",
         period: "2024",
         status: "published",
@@ -292,7 +322,7 @@ export const works: Work[] = [
         id: "avoid-game",
         title: "AvoidGame",
         summary:
-            "全身の動きで障害物を避け、アイテムを集めるモーションキャプチャゲーム。2023年度農工祭に向けてMCCで共同制作。",
+            "全身の動きで障害物を避け、アイテムを集めるモーションキャプチャゲーム。2023年度農工祭に向けてMCCでチーム制作。",
         category: "Team Projects",
         period: "2023",
         status: "published",
@@ -303,7 +333,7 @@ export const works: Work[] = [
         contribution:
             "Unity側のシーン遷移、ゲーム進行・状態管理、プレイシーン、アイテム処理、キャラクターへの姿勢反映、オーディオ管理などの設計・実装を担当しました。",
         results:
-            "MCCの共同制作物として2023年度農工祭に出展。",
+            "2023年度農工祭に出展。",
         links: [
             {
                 type: "GitHub",
@@ -327,8 +357,9 @@ export const works: Work[] = [
         category: "Other",
         period: "2025–",
         status: "published",
-        technologies: ["markdown"],
+        technologies: ["hugo", "markdown"],
         topics: ["技術記事", "学習記録"],
+        description: "Hugoで構築し、自作テーマを使用して技術記事を公開しています。",
         links: [
             {
                 type: "GitHub",
@@ -516,6 +547,7 @@ export const works: Work[] = [
     },
     {
         id: "myapp",
+        listed: false,
         title: "MyApp",
         summary: "タスクと時間割を管理するAndroidアプリ。",
         category: "Software",
@@ -813,8 +845,11 @@ export const getRequiredPublication = (workId: string): Publication => {
     return publication;
 };
 
+export const getListedWorks = (): Work[] =>
+    works.filter((work) => work.listed !== false);
+
 export const getFeaturedWorks = (): Work[] =>
-    works.filter((work) => work.featured);
+    getListedWorks().filter((work) => work.featured);
 
 export const getUsedTechnologies = (items: readonly Work[] = works) => {
     const ids = new Set(items.flatMap((work) => work.technologies));

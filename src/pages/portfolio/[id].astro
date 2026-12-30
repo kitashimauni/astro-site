@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "@components/SiteLayout.astro";
-import { getWorkStatusLabel, works, type Work } from "@data/portfolio";
+import { getWorkStatusLabel, workCategoryLabels, works, type Work } from "@data/portfolio";
 import { getTechnology } from "@data/technologies";
 
 export function getStaticPaths() {
@@ -15,10 +15,10 @@ const sections = [
     { label: "成果", text: work.results },
 ].filter((item) => item.text);
 ---
-<SiteLayout title={work.title} description={work.summary}>
+<SiteLayout title={work.title} description={work.summary} noindex={work.listed === false}>
     <a class="back-link" href="/portfolio/">← すべての制作物</a>
     <header class="page-title">
-        <p class="meta">{[work.category, work.period, work.status !== "published" ? getWorkStatusLabel(work) : undefined].filter(Boolean).join(" · ")}</p>
+        <p class="meta">{[workCategoryLabels[work.category], work.period, work.status !== "published" ? getWorkStatusLabel(work) : undefined].filter(Boolean).join(" · ")}</p>
         <h1>{work.title}</h1>
         <p class="lead">{work.summary}</p>
     </header>
@@ -39,7 +39,7 @@ const sections = [
                         <p>{publication.venue}</p>
                         <p>{publication.publishedAt}</p>
                         {publication.links?.length ? (
-                            <ul class="inline-links">{publication.links.map((link) => <li><a href={link.url}>{link.label ?? link.type} <span aria-hidden="true">↗</span></a></li>)}</ul>
+                            <ul class="inline-links">{publication.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label ?? link.type} <span aria-hidden="true">↗</span></a></li>)}</ul>
                         ) : null}
                     </li>
                 ))}
@@ -55,12 +55,19 @@ const sections = [
     {work.links?.length ? (
         <section class="section" aria-labelledby="links-title">
             <h2 id="links-title">関連リンク</h2>
-            <ul class="section-body inline-links">{work.links.map((link) => <li><a href={link.url}>{link.label ?? link.type} <span aria-hidden="true">↗</span></a></li>)}</ul>
+            <ul class="section-body inline-links">{work.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label ?? link.type} <span aria-hidden="true">↗</span></a></li>)}</ul>
         </section>
     ) : null}
+    {work.comment?.trim() && (
+        <section class="section" aria-labelledby="comment-title">
+            <h2 id="comment-title">コメント</h2>
+            <p class="section-body work-comment">{work.comment}</p>
+        </section>
+    )}
 </SiteLayout>
 <style>
     .back-link { font-size: .91rem; display: inline-block; margin-bottom: 20px; }
     .meta { color: var(--secondary); font-size: .85rem; margin-bottom: 9px; }
     .section-body { max-width: 680px; }
+    .work-comment { white-space: pre-wrap; }
 </style>

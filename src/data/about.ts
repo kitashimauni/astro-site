@@ -9,7 +9,7 @@ export interface AboutLink {
 }
 
 export interface TimelineEntry {
-    section: "Education" | "Experience";
+    section: "Education";
     period: string;
     title: string;
     organization?: string;
@@ -33,17 +33,6 @@ export const profile = {
     introduction:
         "東京農工大学大学院で、大規模言語モデル（LLM）を用いた自動交渉やマルチエージェントシステム、強化学習の研究に取り組んでいます。",
 };
-
-export const researchInterests = [
-    {
-        title: "大規模言語モデルを用いた自動交渉",
-        description: "マルチエージェントシステムにおける交渉戦略や、強化学習を用いた意思決定を研究しています。",
-    },
-    {
-        title: "Argument Mining",
-        description: "学部では、大規模言語モデルのファインチューニングを用いた議論マイニングに取り組みました。",
-    },
-];
 
 export const hobbies = [
     {
@@ -91,19 +80,22 @@ export const timeline: TimelineEntry[] = [
             },
         ],
     },
+];
+
+export const laboratory = {
+    name: profile.laboratory,
+    since: "2024.04",
+    url: "https://katfuji.lab.tuat.ac.jp/",
+};
+
+export const internships: AboutItem[] = [
     {
-        section: "Experience",
-        period: "2024.04-在籍中",
-        title: "藤田桂英研究室",
-        organization: "東京農工大学",
-        description:
-            "学部時代から所属しています。",
-        links: [
-            {
-                label: "研究室公式サイト",
-                url: "https://katfuji.lab.tuat.ac.jp/",
-            },
-        ],
+        title: "産業技術総合研究所",
+        description: "自然言語処理・自動交渉に関する研究インターンシップ。手法の検討・実装に取り組みました。",
+    },
+    {
+        title: "CARTA HOLDINGS",
+        description: "広告配信に関するデータサイエンス・開発のインターンシップ。手法の実装・検証に取り組みました。",
     },
 ];
 
@@ -133,6 +125,17 @@ export const activities: AboutItem[] = [
             {
                 label: "Portfolioを見る",
                 url: "/portfolio/",
+            },
+        ],
+    },
+    {
+        period: "2026-12",
+        title: "ICPC 2026 Yokohama Regional Contest",
+        description: "横浜大会に参加しました。",
+        links: [
+            {
+                label: "大会公式",
+                url: "https://icpc.jp/2026/regional/",
             },
         ],
     },

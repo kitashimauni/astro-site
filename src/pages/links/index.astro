@@ -7,7 +7,7 @@ import { linkEntries } from "@data/links";
     <ul class="plain-list links-list">
         {linkEntries.map((link) => (
             <li class="list-row">
-                <h2><a href={link.destination}>{link.label} <span aria-hidden="true">↗</span></a></h2>
+                <h2><a href={link.destination} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a></h2>
                 <p>{link.description}</p>
             </li>
         ))}
