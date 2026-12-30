@@ -25,30 +25,23 @@ export interface AboutItem {
 }
 
 export const profile = {
+    displayName: "KITASHIMA",
     name: "北島 大輝",
     nameEn: "Daiki Kitashima",
     affiliation: "東京農工大学大学院 工学府 知能情報システム工学専攻",
     laboratory: "藤田桂英研究室",
     introduction:
-        "東京農工大学大学院で、大規模言語モデルやマルチエージェントシステムに関わる研究に取り組んでいます。研究とソフトウェア開発の両方を通じて、人とエージェントの意思決定を支援する技術に関心があります。",
+        "東京農工大学大学院で、大規模言語モデル（LLM）を用いた自動交渉やマルチエージェントシステム、強化学習の研究に取り組んでいます。",
 };
 
 export const researchInterests = [
     {
-        title: "大規模言語モデル（LLM）",
-        description: "言語モデルの活用やファインチューニングに関心があります。",
+        title: "大規模言語モデルを用いた自動交渉",
+        description: "マルチエージェントシステムにおける交渉戦略や、強化学習を用いた意思決定を研究しています。",
     },
     {
-        title: "自然言語処理・Argument Mining",
-        description: "議論や意見を扱う自然言語処理の手法を研究しています。",
-    },
-    {
-        title: "マルチエージェントシステム・自動交渉",
-        description: "自律エージェント間の交渉や協調、意思決定支援に関心があります。",
-    },
-    {
-        title: "強化学習",
-        description: "エージェントの戦略獲得や意思決定への応用に関心があります。",
+        title: "Argument Mining",
+        description: "学部では、大規模言語モデルのファインチューニングを用いた議論マイニングに取り組みました。",
     },
 ];
 
@@ -100,11 +93,11 @@ export const timeline: TimelineEntry[] = [
     },
     {
         section: "Experience",
-        period: "2025.04-在籍中",
+        period: "2024.04-在籍中",
         title: "藤田桂英研究室",
-        organization: "東京農工大学大学院",
+        organization: "東京農工大学",
         description:
-            "議論マイニングのための大規模言語モデルのファインチューニングに取り組んでいます。",
+            "学部時代から所属しています。",
         links: [
             {
                 label: "研究室メンバー・研究テーマ",
@@ -122,7 +115,7 @@ export const achievements: AboutItem[] = [
     {
         period: aaaiPublication.publishedAt.slice(0, 7),
         title: aaaiPublication.title,
-        description: `${aaaiPublication.title} を共著しました。`,
+        description: "AAAI-26 Student Abstractとして公開された自動交渉の研究です。",
         links: aaaiPublication.links?.map((link) => ({
             label: link.label ?? link.type,
             url: link.url,
@@ -131,18 +124,6 @@ export const achievements: AboutItem[] = [
 ];
 
 export const activities: AboutItem[] = [
-    {
-        period: "在籍中",
-        title: "研究室での研究活動",
-        description:
-            "LLM、議論マイニング、自動交渉など、エージェントの知的な意思決定に関する研究を進めています。",
-        links: [
-            {
-                label: "藤田桂英研究室",
-                url: "https://katfuji.lab.tuat.ac.jp/member.html",
-            },
-        ],
-    },
     {
         period: "継続中",
         title: "個人開発・Web制作",
@@ -204,22 +185,6 @@ export const activities: AboutItem[] = [
             {
                 label: "MCC公式サイト",
                 url: "https://tuatmcc.com/",
-            },
-        ],
-    },
-    {
-        period: "2024-04",
-        title: "tuat-typstへの貢献",
-        description:
-            "東京農工大学の実験表紙用Typstテンプレートに、PowerShell版インストーラーの追加とREADME整備で貢献しました。",
-        links: [
-            {
-                label: "リポジトリ",
-                url: "https://github.com/kitashimauni/tuat-typst",
-            },
-            {
-                label: "PowerShell対応の変更",
-                url: "https://github.com/kitashimauni/tuat-typst/commit/0deab009cbcd74600a43ac186ff99c8e78eecda5",
             },
         ],
     },
