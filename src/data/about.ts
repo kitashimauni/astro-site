@@ -56,7 +56,7 @@ export const hobbies = [
 export const timeline: TimelineEntry[] = [
     {
         section: "Education",
-        period: "2022.04-2025.03",
+        period: "2022.04–2025.03",
         title: "東京農工大学工学部",
         organization: "知能情報システム工学科",
         description: "知能情報システム工学を学び、3年間で早期卒業しました。",
@@ -69,7 +69,7 @@ export const timeline: TimelineEntry[] = [
     },
     {
         section: "Education",
-        period: "2025.04-2027.03（修了予定）",
+        period: "2025.04–2027.03",
         title: "東京農工大学大学院",
         organization: "工学府 知能情報システム工学専攻",
         description: "知能情報システム工学を専攻しています。2027年3月修了予定です。",
@@ -94,7 +94,7 @@ const aaaiPublication = getRequiredPublication(
 
 export const achievements: AboutItem[] = [
     {
-        period: aaaiPublication.publishedAt.slice(0, 7),
+        period: aaaiPublication.publishedAt.slice(0, 7).replaceAll("-", "."),
         title: aaaiPublication.title,
         description: "AAAI-26 Student Abstractとして公開された自動交渉の研究です。",
         links: aaaiPublication.links?.map((link) => ({
@@ -118,7 +118,7 @@ export const activities: AboutItem[] = [
         ],
     },
     {
-        period: "2026-12",
+        period: "2026.12",
         title: "ICPC 2026 Yokohama Regional Contest",
         description: "チームn0wc0wで横浜大会に参加し、3問正解で61チーム中52位でした。",
         links: [
@@ -133,7 +133,7 @@ export const activities: AboutItem[] = [
         ],
     },
     {
-        period: "2026-07",
+        period: "2026.07",
         title: "ICPC 2026国内予選",
         description: "チームn0wc0wで参加し、5問正解の74位で横浜大会に選抜されました。",
         links: [
@@ -144,7 +144,7 @@ export const activities: AboutItem[] = [
         ],
     },
     {
-        period: "2025-12",
+        period: "2025.12",
         title: "ICPC 2025 Yokohama Regional Contest",
         description:
             "チームKATUNIで横浜大会に参加し、63チーム中56位でした。",
@@ -160,7 +160,7 @@ export const activities: AboutItem[] = [
         ],
     },
     {
-        period: "2025-07",
+        period: "2025.07",
         title: "ICPC 2025国内予選",
         description:
             "MCCからチームKATUNIで参加し、6問正解の66位で横浜大会に選抜されました。",
@@ -176,7 +176,7 @@ export const activities: AboutItem[] = [
         ],
     },
     {
-        period: "2025-03",
+        period: "2025.03",
         title: "Extenject講習会",
         description:
             "MCCでUnityの依存性注入フレームワークExtenjectの講習会を実施し、資料を公開しました。",

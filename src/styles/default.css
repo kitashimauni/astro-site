@@ -47,13 +47,13 @@ h3 { font-size: 1.12rem; font-weight: 700; }
 .date { padding-top: 2px; font-size: .85rem; color: var(--secondary); font-variant-numeric: tabular-nums; }
 .skip-link { position: absolute; top: 10px; left: 10px; padding: 8px; background: var(--background); z-index: 100; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
-@media (max-width: 740px) {
+@media (max-width: 900px) {
     .site-main { padding-block: 34px 56px; }
     .section { display: block; padding-block: 24px 30px; }
     .section > h2 { margin-bottom: 18px; }
     .page-title { margin-bottom: 26px; }
 }
-@media (min-width: 741px) and (max-width: 960px) {
+@media (min-width: 901px) and (max-width: 960px) {
     .work-summary.has-thumbnail { grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; }
 }
 @media (max-width: 620px) {

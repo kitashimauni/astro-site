@@ -55,7 +55,7 @@ const sections = [
                         <h3>{publication.title}</h3>
                         <p>{publication.authors.join(", ")}</p>
                         <p>{publication.venue}</p>
-                        <p>{publication.publishedAt}</p>
+                        <p><time datetime={publication.publishedAt}>{publication.publishedAt.replaceAll("-", ".")}</time></p>
                         {publication.links?.length ? (
                             <ul class="inline-links">{publication.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label ?? link.type} <span aria-hidden="true">↗</span></a></li>)}</ul>
                         ) : null}

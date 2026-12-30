@@ -7,11 +7,11 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
     <div class="page-title">
         <h1>About</h1>
         <div class="identity">
-            <img src="/img/icon.png" width="76" height="76" alt="" />
+            <img src="/img/avatar.webp" width="76" height="76" alt="" />
             <div>
                 <h2>{profile.name} <span class="roman">{profile.nameEn}</span></h2>
                 <p class="affiliation">{profile.affiliation}</p>
-                <p><a href={laboratory.url} target="_blank" rel="noopener noreferrer">{laboratory.name}</a> <span class="lab-period">{laboratory.since} 〜</span></p>
+                <p><a href={laboratory.url} target="_blank" rel="noopener noreferrer">{laboratory.name}</a> <span class="lab-period">{laboratory.since}–</span></p>
             </div>
         </div>
     </div>
@@ -19,7 +19,7 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
         <h2 id="timeline-title">学歴</h2>
         <ol class="section-body plain-list">
             {timeline.map((entry) => (
-                <li class="list-row timeline-row">
+                <li class="list-row dated-row timeline-row">
                     <span class="date">{entry.period}</span>
                     <div>
                         <h3>{entry.title}</h3>
@@ -36,7 +36,7 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
         <div class="section-body">
             <ul class="plain-list">
                 {history.map((item) => (
-                    <li class="list-row timeline-row">
+                    <li class="list-row dated-row timeline-row">
                         {item.period && <span class="date">{item.period}</span>}
                         <div>
                             <h3>{item.title}</h3>
@@ -65,7 +65,7 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
     .identity p { margin-top: 6px; font-size: .94rem; }
     .affiliation { color: var(--secondary); }
     .lab-period { margin-left: 8px; color: var(--secondary); font-variant-numeric: tabular-nums; }
-    .timeline-row { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 14px; }
     .timeline-row > div { grid-column: 2; }
-    @media (max-width: 540px) { .timeline-row { grid-template-columns: 1fr; gap: 5px; } .timeline-row > div { grid-column: 1; } .identity { gap: 13px; } .identity img { width: 60px; height: 60px; } }
+    @media (max-width: 620px) { .timeline-row > div { grid-column: 1; } }
+    @media (max-width: 540px) { .identity { gap: 13px; } .identity img { width: 60px; height: 60px; } }
 </style>

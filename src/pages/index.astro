@@ -13,13 +13,13 @@ const detailsPath = (id: string) => `/portfolio/${id}/`;
 <SiteLayout title="kitashima.dev" description="KITASHIMAの個人サイト。研究、制作物、プロフィールを紹介します。">
     <section class="intro" aria-labelledby="identity">
         <div class="intro-heading">
-            <img class="avatar" src="/img/icon.png" width="76" height="76" alt="" />
+            <img class="avatar" src="/img/avatar.webp" width="76" height="76" alt="" />
             <h1 id="identity">{profile.displayName}</h1>
         </div>
         <p class="introduction">{profile.introduction}</p>
         <p class="labline">
             <a href={laboratory.url} target="_blank" rel="noopener noreferrer">{laboratory.name}</a>
-            <span>{laboratory.since} 〜</span>
+            <span>{laboratory.since}–</span>
         </p>
         <ul class="inline-links" aria-label="主要外部リンク">
             {getFeaturedLinks().map((link) => (
@@ -40,7 +40,7 @@ const detailsPath = (id: string) => `/portfolio/${id}/`;
                             <div class="publication">
                                 <p class="paper-venue">{publication.venue}</p>
                                 {publication.links?.[0] ? (
-                                    <a class="paper-title" href={publication.links[0].url} target="_blank" rel="noopener noreferrer">{publication.title} <span aria-hidden="true">↗</span></a>
+                                    <a class="paper-title" href={publication.links[0].url} target="_blank" rel="noopener noreferrer">{publication.title}{"\u00a0"}<span aria-hidden="true">↗</span></a>
                                 ) : <p class="paper-title">{publication.title}</p>}
                                 <p class="paper-year">{publication.publishedAt.slice(0, 4)}</p>
                             </div>
@@ -88,6 +88,6 @@ const detailsPath = (id: string) => `/portfolio/${id}/`;
     .research-item + .research-item { margin-top: 23px; }
     .arrow { color: var(--secondary); font-size: .85em; font-weight: 400; }
     .all-works { display: inline-block; margin-top: 12px; font-size: .91rem; }
-    @media (max-width: 740px) { .intro { margin-bottom: 32px; } }
+    @media (max-width: 900px) { .intro { margin-bottom: 32px; } }
     @media (max-width: 380px) { .intro-heading { gap: 12px; } .avatar { width: 60px; height: 60px; } }
 </style>
