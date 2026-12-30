@@ -126,16 +126,6 @@ export const technologies = [
         category: "Language",
     },
     {
-        id: "dotnet",
-        name: ".NET",
-        category: "Framework",
-    },
-    {
-        id: "magiconion",
-        name: "MagicOnion",
-        category: "Framework",
-    },
-    {
         id: "unity",
         name: "Unity",
         category: "Game Engine",
