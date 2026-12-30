@@ -1,0 +1,279 @@
+---
+import { profile, researchInterests, timeline } from "@data/about";
+import { getFeaturedWorks } from "@data/portfolio";
+import { linkEntries } from "@data/links";
+
+export function getStaticPaths() {
+    return [
+        { params: { variant: "a" }, props: { label: "A — Editorial" } },
+        { params: { variant: "b" }, props: { label: "B — Profile" } },
+        { params: { variant: "c" }, props: { label: "C — Portfolio" } },
+    ];
+}
+const { variant } = Astro.params;
+const { label } = Astro.props;
+const featured = getFeaturedWorks();
+const research = featured.filter((work) => work.category === "Research");
+const games = featured.filter((work) => work.category === "Team Projects");
+const lab = timeline.find((entry) => entry.title === profile.laboratory);
+const labUrl = lab?.links?.[0]?.url;
+const proposals = [
+    { id: "a", name: "A · Editorial" },
+    { id: "b", name: "B · Profile" },
+    { id: "c", name: "C · Portfolio" },
+];
+const detailsPath = (id: string) => `/portfolio/#work-${id}`;
+---
+<!doctype html>
+<html lang="ja" class:list={["design", `design-${variant}`]}>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/img/icon.png" />
+    <title>{label} | kitashima.dev design preview</title>
+</head>
+<body>
+    <aside class="preview-bar" aria-label="デザイン比較（本番には表示しません）">
+        <div class="preview-inner">
+            <span class="preview-label">デザイン比較</span>
+            <nav aria-label="デザイン案">
+                {proposals.map((proposal) => (
+                    <a href={`/design-preview/${proposal.id}/`} aria-current={variant === proposal.id ? "page" : undefined}>{proposal.name}</a>
+                ))}
+            </nav>
+            <a class="exit-preview" href="/">現行サイト</a>
+        </div>
+    </aside>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="wordmark" href={`/design-preview/${variant}/`}>kitashima.dev</a>
+            <nav aria-label="メインナビゲーション">
+                <a href="#research">Research</a>
+                <a href="#games">Works</a>
+                <a href="/about/">About</a>
+            </nav>
+        </div>
+    </header>
+    <main class="site-layout">
+        <section class="intro" aria-labelledby="identity">
+            <div class="intro-heading">
+                <img class="avatar" src="/img/icon.png" width="96" height="96" alt="" />
+                <h1 id="identity">{profile.displayName}</h1>
+            </div>
+            <div class="intro-body">
+                <p class="introduction">{profile.introduction}</p>
+                <p class="labline">
+                    {labUrl ? <a href={labUrl}>{profile.laboratory}</a> : profile.laboratory}
+                    <span>2024.04 〜</span>
+                </p>
+                <a class="about-link" href="/about/">プロフィール・経歴 <span aria-hidden="true">→</span></a>
+            </div>
+            <nav class="external-links" aria-label="ブログ・外部リンク">
+                {linkEntries.map((link) => (
+                    <a href={link.destination}>{link.label} <span aria-hidden="true">↗</span></a>
+                ))}
+            </nav>
+        </section>
+        <div class="content">
+            <section class="section research" id="research" aria-labelledby="research-title">
+                <h2 id="research-title">Research</h2>
+                <div class="section-body">
+                    {research.map((work) => (
+                        <article class="research-item">
+                            <div class="research-topic">
+                                <h3><a class="title-link" href={detailsPath(work.id)}>{work.title}</a></h3>
+                                <p>{work.description ?? work.summary}</p>
+                            </div>
+                            {work.publications?.map((publication) => (
+                                <div class="publication">
+                                    <p class="paper-venue">AAAI-26 · Student Abstract</p>
+                                    {publication.links?.[0] ? (
+                                        <a class="paper-title" href={publication.links[0].url}>{publication.title} <span aria-hidden="true">↗</span></a>
+                                    ) : <p class="paper-title">{publication.title}</p>}
+                                    <p class="paper-year">{publication.publishedAt.slice(0, 4)}</p>
+                                </div>
+                            ))}
+                        </article>
+                    ))}
+                    {researchInterests.filter((interest) => interest.title === "Argument Mining").map((interest) => (
+                        <article class="previous-research">
+                            <h3>{interest.title}</h3>
+                            <p>{interest.description}</p>
+                        </article>
+                    ))}
+                </div>
+            </section>
+            <section class="section games" id="games" aria-labelledby="games-title">
+                <div class="section-heading">
+                    <h2 id="games-title">Works</h2>
+                    <p>ゲーム制作 · <a href="https://tuatmcc.com/">MCC</a></p>
+                </div>
+                <div class="section-body">
+                    <ul class="game-list">
+                        {games.map((game) => (
+                            <li class="game-item">
+                                <span class="game-year">{game.period}</span>
+                                <div class="game-text">
+                                    <h3><a class="title-link" href={detailsPath(game.id)}>{game.title} <span aria-hidden="true" class="game-arrow">↗</span></a></h3>
+                                    <p>{game.summary}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                    <a class="other-link" href="/portfolio/">その他の制作物 <span aria-hidden="true">→</span></a>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <span>© 2024–{new Date().getFullYear()} {profile.displayName}</span>
+            <a href="#identity">ページ上部へ ↑</a>
+        </div>
+    </footer>
+</body>
+</html>
+
+<style is:global>
+    :root {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+        color-scheme: light;
+        scroll-behavior: auto;
+        font-synthesis: none;
+        --background: #fdfcf9;
+        --ink: #252822;
+        --secondary: #555951;
+        --rule: #d6d7ce;
+        --accent: #315f48;
+        --measure: 940px;
+        --gutter: clamp(20px, 5vw, 48px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { min-width: 0; background: var(--background); }
+    body { margin: 0; color: var(--ink); background: var(--background); font-size: 16px; line-height: 1.75; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.35; overflow-wrap: anywhere; }
+    p, a { overflow-wrap: anywhere; }
+    .preview-bar { background: #eceef0; color: #343a40; border-bottom: 1px solid #cdd0d3; font: 12px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .preview-inner { max-width: 1200px; margin: 0 auto; padding: 9px var(--gutter); display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap; }
+    .preview-label { font-weight: 600; }
+    .preview-bar nav { display: flex; flex-wrap: wrap; gap: 5px 15px; }
+    .preview-bar a { color: #41474e; text-decoration: none; }
+    .preview-bar a[aria-current="page"] { color: #17212b; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; }
+    .exit-preview { margin-left: auto; }
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .header-inner, .site-layout, .footer-inner { max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px; min-height: 74px; padding-block: 18px; }
+    .wordmark { font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -.012em; }
+    .site-header nav { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+    .site-header nav a { color: var(--ink); text-decoration: none; font-size: .9rem; }
+    .site-header nav a:hover { text-decoration: underline; }
+    .site-layout { padding-block: 64px 88px; }
+    .intro { display: grid; gap: 18px; min-width: 0; }
+    .intro-heading { display: flex; align-items: center; gap: 22px; }
+    .avatar { display: block; width: 76px; height: 76px; object-fit: cover; border-radius: 50%; flex: none; }
+    h1 { font-size: clamp(2.1rem, 6vw, 3.6rem); font-weight: 750; line-height: 1; letter-spacing: -.055em; }
+    .intro-body { max-width: 650px; }
+    .introduction { font-size: 1.04rem; line-height: 1.85; }
+    .labline { margin-top: 10px; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: .91rem; color: var(--secondary); }
+    .labline span { font-variant-numeric: tabular-nums; }
+    .about-link, .other-link { display: inline-block; margin-top: 12px; font-size: .91rem; }
+    .external-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .91rem; }
+    .content { min-width: 0; }
+    .section { scroll-margin-top: 24px; border-top: 1px solid var(--rule); padding-block: 30px 36px; }
+    .section h2 { font-size: 1.55rem; letter-spacing: -.025em; font-weight: 700; }
+    .section-heading p { margin-top: 6px; color: var(--secondary); font-size: .83rem; }
+    .section-body { min-width: 0; }
+    .research-item h3 { font-size: 1.16rem; }
+    .title-link { color: var(--ink); text-decoration: none; }
+    .title-link:hover, .title-link:focus-visible { text-decoration: underline; color: var(--accent); }
+    .research-topic p, .previous-research p { margin-top: 8px; color: var(--secondary); font-size: .94rem; }
+    .publication { margin-top: 20px; padding-left: 15px; border-left: 2px solid var(--rule); font-size: .86rem; }
+    .paper-venue, .paper-year { color: var(--secondary); }
+    .paper-title { font-weight: 500; }
+    .paper-year { margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .previous-research { margin-top: 25px; }
+    .previous-research h3 { font-size: 1.04rem; }
+    .game-list { list-style: none; margin: 0; padding: 0; }
+    .game-item { display: grid; grid-template-columns: 55px minmax(0, 1fr); gap: 12px; padding: 17px 0; border-bottom: 1px solid var(--rule); }
+    .game-item:first-child { padding-top: 0; }
+    .game-year { font-size: .85rem; color: var(--secondary); font-variant-numeric: tabular-nums; padding-top: 2px; }
+    .game-text h3 { font-size: 1.12rem; }
+    .game-arrow { color: var(--secondary); font-weight: 400; font-size: .83em; margin-left: 4px; }
+    .game-text p { margin-top: 5px; font-size: .92rem; color: var(--secondary); }
+    .other-link { margin-top: 18px; }
+    .site-footer { border-top: 1px solid var(--rule); }
+    .footer-inner { padding-block: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--secondary); font-size: .82rem; }
+    .footer-inner a { color: var(--secondary); }
+
+    /* A — reading-first editorial, section labels as an index */
+    .design-a { --measure: 850px; }
+    .design-a .intro { margin-bottom: 54px; }
+    .design-a .intro-body, .design-a .external-links { margin-left: 0; }
+    .design-a .section { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 20px; }
+    .design-a .section h2 { font-size: 1.35rem; }
+    .design-a .research-item h3 { font-size: 1.28rem; }
+
+    /* B — side profile, dense but calm academic index */
+    .design-b { --background: #fff; --ink: #202b36; --secondary: #4b5763; --rule: #dce1e5; --accent: #285c83; --measure: 1090px; }
+    .design-b .site-layout { display: grid; grid-template-columns: minmax(200px, 245px) minmax(0, 1fr); gap: clamp(38px, 7vw, 96px); align-items: start; }
+    .design-b .intro { gap: 22px; }
+    .design-b .intro-heading { align-items: flex-start; flex-direction: column; gap: 20px; }
+    .design-b .avatar { width: 94px; height: 94px; border-radius: 50%; }
+    .design-b h1 { font-size: clamp(1.8rem, 3.3vw, 2.6rem); letter-spacing: -.045em; }
+    .design-b .introduction { font-size: .96rem; }
+    .design-b .external-links { border-top: 1px solid var(--rule); padding-top: 16px; gap: 10px 15px; }
+    .design-b .section { padding-block: 26px 36px; }
+    .design-b .section:first-child { padding-top: 0; border-top: 0; }
+    .design-b .section h2 { font-size: 1.75rem; }
+    .design-b .section-body { margin-top: 18px; }
+    .design-b .game-item { grid-template-columns: 58px minmax(0, 1fr); }
+
+    /* C — project-first publication index with a two-column work grid */
+    .design-c { --background: #faf9f6; --ink: #222; --secondary: #54514a; --rule: #d8d4c9; --accent: #85522b; --measure: 1060px; }
+    .design-c .site-layout { padding-top: 56px; }
+    .design-c .intro { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: start; gap: 24px 48px; margin-bottom: 48px; }
+    .design-c .intro-heading { align-items: flex-start; flex-direction: column; gap: 16px; }
+    .design-c h1 { font-size: clamp(2.6rem, 7vw, 4.55rem); }
+    .design-c .avatar { width: 66px; height: 66px; }
+    .design-c .intro-body { align-self: end; }
+    .design-c .external-links { grid-column: 1 / -1; }
+    .design-c .section { border-top: 2px solid var(--ink); padding-block: 22px 37px; }
+    .design-c .section h2 { font-size: 1.7rem; }
+    .design-c .section-body { margin-top: 22px; }
+    .design-c .research-item { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 32px; }
+    .design-c .publication { margin-top: 0; }
+    .design-c .previous-research { padding-top: 18px; border-top: 1px solid var(--rule); }
+    .design-c .game-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+    .design-c .game-item { display: flex; flex-direction: column; gap: 5px; padding: 17px 0 23px; }
+    .design-c .game-item:nth-child(-n+2) { padding-top: 0; }
+    .design-c .game-text h3 { font-size: 1.45rem; letter-spacing: -.025em; }
+    @media (max-width: 740px) {
+        .site-layout { padding-block: 38px 56px; }
+        .header-inner { min-height: 60px; padding-block: 14px; gap: 8px 22px; }
+        .site-header nav { gap: 14px; }
+        .design-a .intro, .design-c .intro { margin-bottom: 36px; }
+        .design-a .section, .design-b .site-layout, .design-c .intro, .design-c .research-item { display: block; }
+        .design-a .section-body, .design-c .section-body { margin-top: 19px; }
+        .design-b .intro { border-bottom: 1px solid var(--rule); padding-bottom: 26px; margin-bottom: 29px; }
+        .design-b .intro-heading { flex-direction: row; align-items: center; }
+        .design-b .avatar { width: 76px; height: 76px; }
+        .design-b h1 { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+        .design-c .intro-heading { flex-direction: row; align-items: center; }
+        .design-c h1 { font-size: clamp(1.8rem, 7vw, 3.2rem); }
+        .design-c .intro-body, .design-c .external-links { margin-top: 18px; }
+        .design-c .publication { margin-top: 16px; }
+        .design-c .game-list { display: block; }
+        .design-c .game-item:nth-child(2) { padding-top: 17px; }
+    }
+    @media (max-width: 380px) {
+        .intro-heading { gap: 12px; }
+        .avatar, .design-b .avatar, .design-c .avatar { width: 60px; height: 60px; }
+        .exit-preview { margin-left: 0; }
+        .game-item, .design-b .game-item { grid-template-columns: 46px minmax(0, 1fr); gap: 8px; }
+    }
+</style>
