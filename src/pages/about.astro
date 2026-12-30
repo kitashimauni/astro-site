@@ -1,6 +1,6 @@
 ---
 import SiteLayout from "@components/SiteLayout.astro";
-import { activities, hobbies, internships, laboratory, profile, timeline } from "@data/about";
+import { activities, hobbies, laboratory, profile, timeline } from "@data/about";
 const history = activities.filter((item) => item.title !== "個人開発・Web制作");
 ---
 <SiteLayout title="About" description="プロフィール、経歴、活動、趣味。">
@@ -31,16 +31,8 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
             ))}
         </ol>
     </section>
-    <section class="section" aria-labelledby="internships-title">
-        <h2 id="internships-title">インターン</h2>
-        <ul class="section-body plain-list">
-            {internships.map((item) => (
-                <li class="list-row"><h3>{item.title}</h3><p>{item.description}</p></li>
-            ))}
-        </ul>
-    </section>
     <section class="section" aria-labelledby="activities-title">
-        <h2 id="activities-title">活動</h2>
+        <h2 id="activities-title">活動・資格</h2>
         <div class="section-body">
             <ul class="plain-list">
                 {history.map((item) => (
@@ -48,7 +40,7 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
                         {item.period && <span class="date">{item.period}</span>}
                         <div>
                             <h3>{item.title}</h3>
-                            <p>{item.description}</p>
+                            {item.description && <p>{item.description}</p>}
                             {item.links?.length ? <ul class="inline-links">{item.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a></li>)}</ul> : null}
                         </div>
                     </li>
@@ -74,5 +66,6 @@ const history = activities.filter((item) => item.title !== "個人開発・Web�
     .affiliation { color: var(--secondary); }
     .lab-period { margin-left: 8px; color: var(--secondary); font-variant-numeric: tabular-nums; }
     .timeline-row { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 14px; }
-    @media (max-width: 540px) { .timeline-row { grid-template-columns: 1fr; gap: 5px; } .identity { gap: 13px; } .identity img { width: 60px; height: 60px; } }
+    .timeline-row > div { grid-column: 2; }
+    @media (max-width: 540px) { .timeline-row { grid-template-columns: 1fr; gap: 5px; } .timeline-row > div { grid-column: 1; } .identity { gap: 13px; } .identity img { width: 60px; height: 60px; } }
 </style>

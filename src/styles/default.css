@@ -11,7 +11,9 @@
     --measure: 850px;
     --gutter: clamp(20px, 5vw, 48px);
 }
-html { background: var(--background); }
+/* ページ内容の高さにかかわらず、スクロールバー用の幅を確保する。 */
+html { background: var(--background); scrollbar-gutter: stable both-edges; }
+@supports not (scrollbar-gutter: stable) { html { overflow-y: scroll; } }
 body { color: var(--ink); background: var(--background); font-size: 16px; line-height: 1.75; display: flex; flex-direction: column; }
 a, a:not([class]) { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
@@ -26,7 +28,7 @@ h3 { font-size: 1.12rem; font-weight: 700; }
 .page-title { margin-bottom: 32px; }
 .lead { max-width: 680px; font-size: 1.04rem; margin-top: 12px; }
 .muted { color: var(--secondary); }
-.section { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: 20px; border-top: 1px solid var(--rule); padding-block: 28px 34px; scroll-margin-top: 24px; }
+.section { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 20px; border-top: 1px solid var(--rule); padding-block: 28px 34px; scroll-margin-top: 24px; }
 .section-body { min-width: 0; }
 .title-link { color: var(--ink); text-decoration: none; }
 .title-link:hover, .title-link:focus-visible { text-decoration: underline; color: var(--accent); }

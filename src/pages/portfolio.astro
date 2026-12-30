@@ -49,6 +49,7 @@ const selectedIds = new Set(getFeaturedWorks().map((work) => work.id));
     window.addEventListener("hashchange", openLegacyWork);
 </script>
 <style>
+    @media (min-width: 741px) { .section > h2 { white-space: nowrap; } }
     .work-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 14px; }
     .arrow { font-size: .86em; color: var(--secondary); font-weight: 400; }
 </style>

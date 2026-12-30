@@ -80,8 +80,10 @@ export interface Work {
     tags?: string[];
     background?: string;
     description?: string;
+    /** チーム制作で本人が担当した範囲。 */
     contribution?: string;
-    results?: string;
+    /** 学会・イベントでの発表、出展などの実績。 */
+    presentation?: string;
     images?: string[];
     links?: WorkLink[];
     publications?: Publication[];
@@ -156,10 +158,8 @@ export const works: Work[] = [
         background:
             "自律エージェント間の相互作用である自動交渉におけるLLMの活用は、まだ十分に進んでいません。",
         description:
-            "LLMをメタ戦略家として位置づけ、その能力に応じて外部の明示的な交渉戦略ツールを選択・実行するエージェントを提案しています。時間依存戦略とTit-for-Tat戦略などを利用します。",
-        contribution: "筆頭著者として研究成果をまとめ、AAAI-26 Student Abstractでポスター発表を行いました。",
-        results:
-            "ベースライン（最新のLLM交渉者）と比較して、平均効用が約16%高い結果を報告しています。",
+            "LLMをメタ戦略家として位置づけ、その能力に応じて外部の明示的な交渉戦略ツールを選択・実行するエージェントを提案しています。時間依存戦略とTit-for-Tat戦略などを利用します。公開論文ではベースライン（最新のLLM交渉者）と比べ、平均効用が約16%高い結果を報告しています。",
+        presentation: "AAAI-26 Student Abstractで筆頭著者としてポスター発表。",
         publications: [
             {
                 title:
@@ -204,7 +204,6 @@ export const works: Work[] = [
         topics: ["議論マイニング", "自然言語処理", "大規模言語モデル"],
         description:
             "文章中の主張や根拠などの議論要素と、それらの関係を抽出する研究に学部時代に取り組みました。構造をテキスト生成として表すTANLの枠組みを用い、Llama 3をQLoRAでファインチューニングする手法を検討しました。",
-        contribution: "手法の検討、モデルの学習・実装、評価を担当しました。",
         availability: {
             repository: "none",
             demo: "none",
@@ -244,7 +243,7 @@ export const works: Work[] = [
             "Webで作成したキャラクターをゲーム内に反映して対戦するゲームです。Unity側はサーバー・クライアント構成で動作し、サーバーが対戦フィールドを管理します。",
         contribution:
             "Unity側のゲーム基盤・マルチプレイ処理、ゲーム中の状態管理、弾の同期、Supabaseとの連携、スコア・キャラクター表示などの設計・実装を担当しました。",
-        results:
+        presentation:
             "2024年度農工祭に出展。",
         links: [
             {
@@ -275,7 +274,7 @@ export const works: Work[] = [
         topics: ["顔認識", "Webアプリ"],
         description: "プロフィールと顔写真を登録し、カメラ映像に映った人物の名前、SNSアイコン、自己紹介などを重ねて表示するアプリです。",
         contribution: "Python・Flaskによるバックエンドを主に担当し、Amazon Rekognitionを用いた顔の登録・照合機能、Supabaseを用いたプロフィール情報の管理・取得APIを実装しました。",
-        results: "チームとして技育展2024の決勝大会で発表。",
+        presentation: "チームとして技育展2024の決勝大会で発表。",
         links: [
             {
                 type: "Reference",
@@ -332,7 +331,7 @@ export const works: Work[] = [
             "Webカメラを使った骨格推定の結果をゲーム内のキャラクターに反映し、体を動かして遊ぶゲームです。",
         contribution:
             "Unity側のシーン遷移、ゲーム進行・状態管理、プレイシーン、アイテム処理、キャラクターへの姿勢反映、オーディオ管理などの設計・実装を担当しました。",
-        results:
+        presentation:
             "2023年度農工祭に出展。",
         links: [
             {
@@ -397,8 +396,6 @@ export const works: Work[] = [
         background: "自宅や研究室の本を一元管理するために制作。",
         description:
             "React + TypeScriptのフロントエンドとFastifyのバックエンドをSQLite/Drizzleで構成し、Docker Composeでセルフホストできます。",
-        contribution: "企画・設計・実装・README整備を担当。",
-        results: "蔵書管理アプリケーションとセルフホスト手順を公開。",
         links: [
             {
                 type: "GitHub",
@@ -423,8 +420,6 @@ export const works: Work[] = [
         background: "毎日やりたいことを継続的に記録するために制作。",
         description:
             "Today、Calendar、Routines、Stats、Settingsの画面で、記録・履歴確認・達成率確認・データ入出力を行えます。",
-        contribution: "企画・設計・実装・README整備を担当。",
-        results: "ルーティーンの記録から期間別・ルーティーン別の達成率確認までを公開。",
         links: [
             {
                 type: "GitHub",
@@ -448,8 +443,6 @@ export const works: Work[] = [
         background: "支払い直後に、金額と支払い方法を素早く記録するために制作。",
         description:
             "IndexedDBへのローカル保存、オフライン表示、PWA、履歴検索、集計、CSV/JSON入出力、設定時の同期機能を備えています。",
-        contribution: "企画・設計・実装・README整備を担当。",
-        results: "ローカル利用を中心にした支払いログのMVPを公開。",
         links: [
             {
                 type: "GitHub",
@@ -474,8 +467,6 @@ export const works: Work[] = [
         background: "静的サイトのコンテンツ管理とプレビューを一元化するために制作。",
         description:
             "GitHub OAuth認証、Markdownプレビュー、メディア管理、Gitベースのコンテンツ管理、サイトジェネレーターのプレビューを提供します。",
-        contribution: "企画・設計・実装・README整備を担当。",
-        results: "静的サイト向けCMSのコードとセットアップ手順を公開。",
         links: [
             {
                 type: "GitHub",
@@ -501,8 +492,6 @@ export const works: Work[] = [
         background: "動画サービスの再生状況をDiscordのPresenceに表示するために制作。",
         description:
             "Chrome拡張で作品情報を取得し、Rust製のNative Messaging Hostを経由してDiscordへ送信します。",
-        contribution: "企画・設計・実装・インストール手順の整備を担当。",
-        results: "Chrome拡張とWindows/macOS向けインストール手順を公開。",
         links: [
             {
                 type: "GitHub",
@@ -532,8 +521,6 @@ export const works: Work[] = [
         background: "リアルタイムに映像へアニメ風の表現を適用するWeb UIとして制作。",
         description:
             "React + TypeScript + Viteで構成したWeb UIで、READMEにはビルドとデプロイの手順を記載しています。",
-        contribution: "企画・設計・実装・デプロイ手順の整備を担当。",
-        results: "公開リポジトリとビルド・配置手順を公開。",
         links: [
             {
                 type: "GitHub",
@@ -558,8 +545,6 @@ export const works: Work[] = [
         background: "タスクと大学の時間割を一つのアプリで管理するために制作。",
         description:
             "タスクの追加・編集・削除・詳細表示と、時間割の登録・変更・削除に対応しています。",
-        contribution: "企画・設計・実装を担当。",
-        results: "タスク管理と時間割管理のAndroidアプリのソースコードを公開。",
         links: [
             {
                 type: "GitHub",
@@ -584,8 +569,6 @@ export const works: Work[] = [
         background: "Android端末をWindowsのリモコンとして使うために制作。",
         description:
             "ControllerがAndroid側からデータを送信し、ReceiverがWindows側でデータを受信する2リポジトリ構成です。",
-        contribution: "ペアアプリの設計・実装・README間の関連付けを担当。",
-        results: "送信側と受信側を分けた公開リポジトリとして提供。",
         links: [
             {
                 type: "GitHub",
@@ -614,8 +597,6 @@ export const works: Work[] = [
         topics: ["日常ブログ", "Web制作"],
         background: "日常の記録を公開するためのブログサイトとして制作。",
         description: "EleventyとNunjucksを使った日記ブログです。",
-        contribution: "企画・設計・実装・運用を担当。",
-        results: "公開リポジトリと稼働中のブログサイトを提供。",
         links: [
             {
                 type: "GitHub",
@@ -643,8 +624,6 @@ export const works: Work[] = [
         background: "レポート作成で繰り返し使う表現を再利用するために制作。",
         description:
             "プログラム表示用のshowCodeと、LaTeXのアイテムボックス風のitemboxを提供します。",
-        contribution: "関数設計・実装・使用例の整備を担当。",
-        results: "Typstで再利用できる関数パッケージと使用例を公開。",
         links: [
             {
                 type: "GitHub",
@@ -669,8 +648,6 @@ export const works: Work[] = [
         background: "Tailscale IPに限定したサービス公開を簡単に設定するために制作。",
         description:
             "TailscaleのIP検出、Cloudflare DNS-01による証明書発行、Caddyのサイト追加・削除・再読み込みをまとめています。",
-        contribution: "設計・Shell実装・Docker/Caddy設定・README整備を担当。",
-        results: "インストーラーとサイト管理用CLIを公開。",
         links: [
             {
                 type: "GitHub",

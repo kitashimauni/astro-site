@@ -20,7 +20,7 @@ export interface TimelineEntry {
 export interface AboutItem {
     title: string;
     period?: string;
-    description: string;
+    description?: string;
     links?: AboutLink[];
 }
 
@@ -88,17 +88,6 @@ export const laboratory = {
     url: "https://katfuji.lab.tuat.ac.jp/",
 };
 
-export const internships: AboutItem[] = [
-    {
-        title: "産業技術総合研究所",
-        description: "自然言語処理・自動交渉に関する研究インターンシップ。手法の検討・実装に取り組みました。",
-    },
-    {
-        title: "CARTA HOLDINGS",
-        description: "広告配信に関するデータサイエンス・開発のインターンシップ。手法の実装・検証に取り組みました。",
-    },
-];
-
 const aaaiPublication = getRequiredPublication(
     portfolioWorkIds.aaaiStudentAbstract,
 );
@@ -131,11 +120,26 @@ export const activities: AboutItem[] = [
     {
         period: "2026-12",
         title: "ICPC 2026 Yokohama Regional Contest",
-        description: "横浜大会に参加しました。",
+        description: "チームn0wc0wで横浜大会に参加し、3問正解で61チーム中52位でした。",
         links: [
             {
                 label: "大会公式",
                 url: "https://icpc.jp/2026/regional/",
+            },
+            {
+                label: "順位表（非公式）",
+                url: "https://icpcapac.solved.ac/2027/yokohama",
+            },
+        ],
+    },
+    {
+        period: "2026-07",
+        title: "ICPC 2026国内予選",
+        description: "チームn0wc0wで参加し、5問正解の74位で横浜大会に選抜されました。",
+        links: [
+            {
+                label: "公式結果",
+                url: "https://icpc.jp/2026/domestic/results/",
             },
         ],
     },
@@ -178,17 +182,16 @@ export const activities: AboutItem[] = [
             "MCCでUnityの依存性注入フレームワークExtenjectの講習会を実施し、資料を公開しました。",
         links: [
             {
-                label: "活動記録",
-                url: "https://github.com/kitashimauni/techblog/blob/main/content/posts/20250330-1/index.md",
+                label: "講習会の記録",
+                url: "https://tech.n-island.dev/posts/20250330-1/",
             },
             {
                 label: "講習資料",
                 url: "https://github.com/tuatmcc/ExtenjectLecture",
             },
-            {
-                label: "MCC公式サイト",
-                url: "https://tuatmcc.com/",
-            },
         ],
+    },
+    {
+        title: "応用情報技術者試験（AP）合格",
     },
 ];

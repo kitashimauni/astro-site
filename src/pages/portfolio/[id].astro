@@ -11,8 +11,8 @@ const { work } = Astro.props;
 const sections = [
     { label: "背景", text: work.background },
     { label: "概要・手法", text: work.description },
-    { label: "担当", text: work.contribution },
-    { label: "成果", text: work.results },
+    { label: "担当", text: work.category === "Team Projects" ? work.contribution : undefined },
+    { label: "発表・出展", text: work.presentation },
 ].filter((item) => item.text);
 ---
 <SiteLayout title={work.title} description={work.summary} noindex={work.listed === false}>
