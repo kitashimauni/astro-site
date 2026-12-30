@@ -188,7 +188,6 @@ export const works: Work[] = [
         category: "Team Projects",
         period: "2025",
         status: "record-only",
-        featured: true,
         technologies: ["unity", "csharp", "extenject", "unitask", "r3", "netcode-for-gameobjects"],
         topics: ["ゲーム制作", "マルチプレイ", "魔法対戦"],
         description:
@@ -240,6 +239,31 @@ export const works: Work[] = [
         },
     },
     {
+        id: "who-is",
+        featured: true,
+        title: "Who is?",
+        summary: "カメラ映像に顔認識でプロフィールを重ねて表示するWebアプリ。MCCで共同制作。",
+        category: "Team Projects",
+        period: "2024",
+        status: "record-only",
+        technologies: ["python", "flask", "amazon-rekognition", "supabase"],
+        topics: ["顔認識", "Webアプリ"],
+        description: "プロフィールと顔写真を登録し、カメラ越しに相手の名前などを表示するアプリです。",
+        contribution: "バックエンドのユーザー情報API、Supabase連携、顔検出・顔照合処理などの実装を担当しました。",
+        results: "チームとして技育展2024の決勝大会で発表。",
+        links: [
+            {
+                type: "Reference",
+                label: "技育展2024 決勝大会の公式記録",
+                url: "https://note.supporterz.jp/n/n7e84e3fc0128",
+            },
+        ],
+        availability: {
+            repository: "private",
+            demo: "none",
+        },
+    },
+    {
         id: "be-a-bachelor",
         title: "Be A Bachelor",
         summary:
@@ -247,7 +271,6 @@ export const works: Work[] = [
         category: "Team Projects",
         period: "2024",
         status: "published",
-        featured: true,
         technologies: ["unity", "csharp", "extenject", "unitask"],
         topics: ["ゲーム制作", "キャラクター操作", "通信対戦"],
         description:
@@ -273,7 +296,6 @@ export const works: Work[] = [
         category: "Team Projects",
         period: "2023",
         status: "published",
-        featured: true,
         technologies: ["unity", "csharp", "extenject", "mediapipe"],
         topics: ["ゲーム制作", "モーションキャプチャ", "骨格推定"],
         description:
@@ -436,6 +458,7 @@ export const works: Work[] = [
     },
     {
         id: "danime-discord-presence",
+        featured: true,
         title: "dアニメ Discord Presence",
         summary:
             "dアニメストアで再生中の作品名と時間をDiscord Presenceに表示する拡張機能。",
