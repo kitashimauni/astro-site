@@ -181,8 +181,8 @@ export const works: Work[] = [
         },
     },
     {
-        id: "wand",
-        title: "Wand",
+        id: "spell-rush",
+        title: "SPELL RUSH",
         summary:
             "魔法の杖を使って対戦するゲーム。2025年度農工祭に向けてMCCで共同制作。",
         category: "Team Projects",
@@ -195,26 +195,6 @@ export const works: Work[] = [
             "魔法の杖を選んで、魔法を使う対戦ゲームです。",
         contribution:
             "Unity側のモデル取得・ゲームへの読み込み、タイトル画面のUIと状態管理、設定・依存関係の管理、魔法の処理やネットワーク同期の改善を担当しました。",
-        availability: {
-            repository: "private",
-            demo: "none",
-        },
-    },
-    {
-        id: "the-battle-noko",
-        title: "ノウコウ大戦争",
-        summary:
-            "タワーディフェンスゲーム。2025年度皐槻祭に向けてMCCで共同制作。",
-        category: "Team Projects",
-        period: "2025",
-        status: "record-only",
-        featured: true,
-        technologies: ["unity", "csharp", "dotnet", "magiconion", "sqlite", "r3"],
-        topics: ["ゲーム制作", "タワーディフェンス", "クライアント・サーバー"],
-        description:
-            "Unityのゲームクライアントと.NETサーバーから構成されるタワーディフェンスゲームです。",
-        contribution:
-            "サーバー側のランキングデータベースとゲームクライアントへのランキング取得・配信機能、Unity側のプレイ状態管理やタイマー処理の実装を担当しました。",
         availability: {
             repository: "private",
             demo: "none",
