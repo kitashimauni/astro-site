@@ -1,5 +1,6 @@
 ---
 import { getLinkPath, linkEntries } from "@data/links";
+import { profile } from "@data/about";
 ---
 
 <style>
@@ -52,5 +53,5 @@ import { getLinkPath, linkEntries } from "@data/links";
             ))
         }
     </nav>
-    <div class="copyRightText">Copyright © 2024 Daiki Kitashima All Rights Reserved.</div>
+    <div class="copyRightText">© 2024–{new Date().getFullYear()} {profile.displayName}</div>
 </footer>
