@@ -83,9 +83,9 @@ export const repositoryTriage: RepositoryTriageEntry[] = [
     {
         repository: "kitashimauni/tuat-typst",
         url: "https://github.com/kitashimauni/tuat-typst",
-        decision: "contribution",
+        decision: "exclude",
         reason:
-            "fork元のテンプレート自体を自作作品として扱わず、PowerShell版インストーラーの追加とREADME整備という本人の貢献のみをAboutに掲載する。",
+            "fork元のテンプレート自体は自作作品ではなく、個別の貢献も現在の掲載方針に従い紹介しない。",
         evidence: [
             {
                 label: "リポジトリREADME",
