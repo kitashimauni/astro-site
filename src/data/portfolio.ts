@@ -127,14 +127,13 @@ export const works: Work[] = [
             demo: "public",
             distribution: "none",
         },
-        featured: true,
     },
     {
         id: portfolioWorkIds.aaaiStudentAbstract,
-        title:
-            "Strategic Tool Enhanced AI Agent for Multi-Issue Negotiation (Student Abstract)",
+        featured: true,
+        title: "大規模言語モデルを用いた多論点自動交渉",
         summary:
-            "LLMをメタ戦略家として用い、明示的な交渉戦略ツールを選択する多論点交渉エージェントの研究。",
+            "LLMを用いたエージェントの交渉戦略に関する研究。",
         category: "Research",
         status: "published",
         technologies: [],
@@ -202,7 +201,6 @@ export const works: Work[] = [
             demo: "public",
             distribution: "none",
         },
-        featured: true,
     },
     {
         id: "book-manager",
