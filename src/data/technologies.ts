@@ -126,6 +126,41 @@ export const technologies = [
         category: "Language",
     },
     {
+        id: "unity",
+        name: "Unity",
+        category: "Game Engine",
+    },
+    {
+        id: "extenject",
+        name: "Extenject (Zenject)",
+        category: "Library",
+    },
+    {
+        id: "unitask",
+        name: "UniTask",
+        category: "Library",
+    },
+    {
+        id: "r3",
+        name: "R3",
+        category: "Library",
+    },
+    {
+        id: "netcode-for-gameobjects",
+        name: "Netcode for GameObjects",
+        category: "Library",
+    },
+    {
+        id: "supabase",
+        name: "Supabase",
+        category: "Database",
+    },
+    {
+        id: "mediapipe",
+        name: "MediaPipe",
+        category: "Computer Vision",
+    },
+    {
         id: "eleventy",
         name: "Eleventy",
         category: "Static Site Generator",
