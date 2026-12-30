@@ -20,13 +20,11 @@ const selectedIds = new Set(getFeaturedWorks().map((work) => work.id));
                 <h2 id={`${group.id}-title`}>{workCategoryLabels[group.category]}</h2>
                 <ul class="plain-list section-body">
                     {items.map((work) => (
-                        <li class="list-row" id={`work-${work.id}`}>
+                        <li class="list-row dated-row" id={`work-${work.id}`}>
+                            <span class="date">{work.period}</span>
                             <div class:list={["work-summary", { "has-thumbnail": work.images?.length }]}>
                                 <div>
-                                    <div class="work-heading">
-                                        <h3><a class="title-link" href={`/portfolio/${work.id}/`} data-work-detail>{work.title} <span class="arrow" aria-hidden="true">→</span></a></h3>
-                                        {work.period && <span class="date">{work.period}</span>}
-                                    </div>
+                                    <h3><a class="title-link" href={`/portfolio/${work.id}/`} data-work-detail>{work.title} <span class="arrow" aria-hidden="true">→</span></a></h3>
                                     <p>{work.summary}</p>
                                 </div>
                                 {work.images?.[0] && <WorkThumbnail image={work.images[0]} />}
@@ -56,6 +54,5 @@ const selectedIds = new Set(getFeaturedWorks().map((work) => work.id));
 </script>
 <style>
     @media (min-width: 741px) { .section > h2 { white-space: nowrap; } }
-    .work-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 14px; }
     .arrow { font-size: .86em; color: var(--secondary); font-weight: 400; }
 </style>

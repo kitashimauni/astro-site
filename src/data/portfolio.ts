@@ -163,6 +163,7 @@ export const works: Work[] = [
         summary:
             "LLMを用いたエージェントの交渉戦略に関する研究。",
         category: "Research",
+        period: "2025.04–",
         status: "published",
         technologies: [],
         topics: ["自動交渉", "大規模言語モデル", "マルチエージェントシステム"],

@@ -31,18 +31,21 @@ const detailsPath = (id: string) => `/portfolio/${id}/`;
         <h2 id="research-title">Research</h2>
         <div class="section-body">
             {research.map((work) => (
-                <article class="research-item">
-                    <h3><a class="title-link" href={detailsPath(work.id)}>{work.title}</a></h3>
-                    <p>{work.description ?? work.summary}</p>
-                    {work.publications?.map((publication) => (
-                        <div class="publication">
-                            <p class="paper-venue">{publication.venue}</p>
-                            {publication.links?.[0] ? (
-                                <a class="paper-title" href={publication.links[0].url} target="_blank" rel="noopener noreferrer">{publication.title} <span aria-hidden="true">↗</span></a>
-                            ) : <p class="paper-title">{publication.title}</p>}
-                            <p class="paper-year">{publication.publishedAt.slice(0, 4)}</p>
-                        </div>
-                    ))}
+                <article class="research-item dated-row">
+                    <span class="date">{work.period}</span>
+                    <div class="research-copy">
+                        <h3><a class="title-link" href={detailsPath(work.id)}>{work.title}</a></h3>
+                        <p>{work.description ?? work.summary}</p>
+                        {work.publications?.map((publication) => (
+                            <div class="publication">
+                                <p class="paper-venue">{publication.venue}</p>
+                                {publication.links?.[0] ? (
+                                    <a class="paper-title" href={publication.links[0].url} target="_blank" rel="noopener noreferrer">{publication.title} <span aria-hidden="true">↗</span></a>
+                                ) : <p class="paper-title">{publication.title}</p>}
+                                <p class="paper-year">{publication.publishedAt.slice(0, 4)}</p>
+                            </div>
+                        ))}
+                    </div>
                 </article>
             ))}
         </div>
@@ -77,15 +80,14 @@ const detailsPath = (id: string) => `/portfolio/${id}/`;
     .labline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: .91rem; color: var(--secondary); }
     .labline span { font-variant-numeric: tabular-nums; }
     .research-item h3 { font-size: 1.23rem; }
-    .research-item > p { margin-top: 8px; color: var(--secondary); font-size: .94rem; }
+    .research-copy > p { margin-top: 8px; color: var(--secondary); font-size: .94rem; }
     .publication { margin-top: 18px; padding-left: 15px; border-left: 2px solid var(--rule); font-size: .88rem; }
     .paper-venue, .paper-year { color: var(--secondary); font-size: .82rem; }
     .paper-title { font-weight: 500; }
     .paper-year { margin-top: 3px; }
     .research-item + .research-item { margin-top: 23px; }
-    .dated-row { grid-template-columns: 55px minmax(0, 1fr); }
     .arrow { color: var(--secondary); font-size: .85em; font-weight: 400; }
     .all-works { display: inline-block; margin-top: 12px; font-size: .91rem; }
     @media (max-width: 740px) { .intro { margin-bottom: 32px; } }
-    @media (max-width: 380px) { .intro-heading { gap: 12px; } .avatar { width: 60px; height: 60px; } .dated-row { grid-template-columns: 46px minmax(0, 1fr); } }
+    @media (max-width: 380px) { .intro-heading { gap: 12px; } .avatar { width: 60px; height: 60px; } }
 </style>
