@@ -203,6 +203,7 @@ export const works: Work[] = [
             demo: "none",
             distribution: "none",
         },
+        comment: "修士の研究内容の一部です。M1の1月に発表しました。学びも多かったです。",
     },
     {
         id: "argument-mining",
@@ -220,6 +221,7 @@ export const works: Work[] = [
             repository: "none",
             demo: "none",
         },
+        comment: "学部の研究内容です。ここで初めてLLMのファインチューニングをしました。GPUメモリが足りないとか時間がかかるとかで少し苦労しました。",
     },
     {
         id: "spell-rush",
@@ -257,6 +259,7 @@ export const works: Work[] = [
             repository: "private",
             demo: "none",
         },
+        comment: "コントローラーにSwitchのJoy-Conを使ったゲームです。引継ぎの意味も込めてマネジメントは後輩にやってもらいつつ、雑務やサポートをしていました。",
     },
     {
         id: "ricoshot",
@@ -301,6 +304,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "ネットワークを使ったゲームです。Unityの基盤をいろいろやっていて、非常に頑張りました。",
     },
     {
         id: "who-is",
@@ -341,6 +345,7 @@ export const works: Work[] = [
             repository: "private",
             demo: "none",
         },
+        comment: "Hack Uで取り組んだプロダクトです。結構面白いものができたと思います。ARグラスが普及したら実際にこのようなプロダクトも出てくるんですかね。",
     },
     {
         id: "be-a-bachelor",
@@ -384,6 +389,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "UDP上のオレオレプロトコルで動作しています。インパクトのある面白いゲームです",
     },
     {
         id: "avoid-game",
@@ -426,6 +432,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "結構体動かします。楽しいです。設計とかはここで学んだ気がします。",
     },
     {
         id: "technical-blog",
@@ -452,6 +459,7 @@ export const works: Work[] = [
             demo: "public",
             distribution: "none",
         },
+        comment: "何の変哲もない技術ブログです。最近はAIがあるので書く機会は少ないですが定期的に更新はしたいです。",
     },
     {
         id: "book-manager",
@@ -484,6 +492,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "本の管理をバーコードでやりたかった。国立図書館のAPIを使っているけど、本格的にやるなら申請が必要みたい。",
     },
     {
         id: "daily-routine-manager",
@@ -508,6 +517,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "作ったはいいものの、いちいち記録するのが面倒であんまり使えてないです…",
     },
     {
         id: "payment-log",
@@ -531,6 +541,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "すべての支払いを記録したいと思って作りました。旅行でどれだけ使ったかとか見れて結構よさそう。",
     },
     {
         id: "homecms",
@@ -555,6 +566,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "今ある技術ブログと日常ブログをブラウザから一元管理したくて作りました。まだ要改善です。",
     },
     {
         id: "danime-discord-presence",
@@ -586,6 +598,7 @@ export const works: Work[] = [
             demo: "none",
             distribution: "public",
         },
+        comment: "どうしてもdアニメストアで視聴中のアニメをDiscordに表示したかった。代替の汎用的な拡張がありますが、動作が不安定なのとログインが必要なので一応アドはあります。",
     },
     {
         id: "realtime-anime-filter-web",
@@ -609,6 +622,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "大学の授業の課題でつくりました。一応ネット上に公開はされていますがセルフホストなのでリンクは載せないでおきます…",
     },
     {
         id: "myapp",
@@ -663,6 +677,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "AndroidアプリとWindowsアプリを作りました。いい機会になったと思います。実際に使っているわけではないですが…",
     },
     {
         id: "polaris-observatory",
@@ -689,6 +704,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "public",
         },
+        comment: "技術ブログだけだと雑多なことが書けないなと思い作りました。eleventyを使っているのですが、hugoの速さに気づかされました。",
     },
     {
         id: "report-tools",
@@ -712,6 +728,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "ここに書くほどのものか分からないですが、レポート用に作ったTypstのライブラリです。レポートを書いていたころはよく使っていました。",
     },
     {
         id: "tail-caddy",
@@ -736,6 +753,7 @@ export const works: Work[] = [
             repository: "public",
             demo: "none",
         },
+        comment: "ProxmoxでTailscale内に絞ってデプロイしたいときに設定が面倒なのでコマンド一発で設定できるようにしたやつです。割と便利かも？",
     },
 ];
 
