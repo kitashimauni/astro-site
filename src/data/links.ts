@@ -18,6 +18,12 @@ export const linkEntries = [
         destination: "https://tech.n-island.dev/",
     },
     {
+        slug: "qiita",
+        label: "Qiita",
+        description: "技術記事を公開しています。",
+        destination: "https://qiita.com/N-Island",
+    },
+    {
         slug: "atcoder",
         label: "AtCoder",
         description: "AtCoderのプロフィールです。",
@@ -45,3 +51,7 @@ export const getLink = (slug: LinkSlug): LinkEntry => {
 };
 
 export const getLinkPath = (slug: LinkSlug): string => `/links/${slug}/`;
+
+// Homeに載せる主要リンク。全リンクは /links/ に表示する。
+export const featuredLinkSlugs = ["github", "x", "tech-blog"] as const satisfies readonly LinkSlug[];
+export const getFeaturedLinks = () => featuredLinkSlugs.map(getLink);

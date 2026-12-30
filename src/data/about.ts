@@ -9,7 +9,7 @@ export interface AboutLink {
 }
 
 export interface TimelineEntry {
-    section: "Education" | "Experience";
+    section: "Education";
     period: string;
     title: string;
     organization?: string;
@@ -20,7 +20,7 @@ export interface TimelineEntry {
 export interface AboutItem {
     title: string;
     period?: string;
-    description: string;
+    description?: string;
     links?: AboutLink[];
 }
 
@@ -33,17 +33,6 @@ export const profile = {
     introduction:
         "東京農工大学大学院で、大規模言語モデル（LLM）を用いた自動交渉やマルチエージェントシステム、強化学習の研究に取り組んでいます。",
 };
-
-export const researchInterests = [
-    {
-        title: "大規模言語モデルを用いた自動交渉",
-        description: "マルチエージェントシステムにおける交渉戦略や、強化学習を用いた意思決定を研究しています。",
-    },
-    {
-        title: "Argument Mining",
-        description: "学部では、大規模言語モデルのファインチューニングを用いた議論マイニングに取り組みました。",
-    },
-];
 
 export const hobbies = [
     {
@@ -67,7 +56,7 @@ export const hobbies = [
 export const timeline: TimelineEntry[] = [
     {
         section: "Education",
-        period: "2022.04-2025.03",
+        period: "2022.04–2025.03",
         title: "東京農工大学工学部",
         organization: "知能情報システム工学科",
         description: "知能情報システム工学を学び、3年間で早期卒業しました。",
@@ -80,7 +69,7 @@ export const timeline: TimelineEntry[] = [
     },
     {
         section: "Education",
-        period: "2025.04-2027.03（修了予定）",
+        period: "2025.04–2027.03",
         title: "東京農工大学大学院",
         organization: "工学府 知能情報システム工学専攻",
         description: "知能情報システム工学を専攻しています。2027年3月修了予定です。",
@@ -91,21 +80,13 @@ export const timeline: TimelineEntry[] = [
             },
         ],
     },
-    {
-        section: "Experience",
-        period: "2024.04-在籍中",
-        title: "藤田桂英研究室",
-        organization: "東京農工大学",
-        description:
-            "学部時代から所属しています。",
-        links: [
-            {
-                label: "研究室公式サイト",
-                url: "https://katfuji.lab.tuat.ac.jp/",
-            },
-        ],
-    },
 ];
+
+export const laboratory = {
+    name: profile.laboratory,
+    since: "2024.04",
+    url: "https://katfuji.lab.tuat.ac.jp/",
+};
 
 const aaaiPublication = getRequiredPublication(
     portfolioWorkIds.aaaiStudentAbstract,
@@ -113,7 +94,7 @@ const aaaiPublication = getRequiredPublication(
 
 export const achievements: AboutItem[] = [
     {
-        period: aaaiPublication.publishedAt.slice(0, 7),
+        period: aaaiPublication.publishedAt.slice(0, 7).replaceAll("-", "."),
         title: aaaiPublication.title,
         description: "AAAI-26 Student Abstractとして公開された自動交渉の研究です。",
         links: aaaiPublication.links?.map((link) => ({
@@ -137,7 +118,33 @@ export const activities: AboutItem[] = [
         ],
     },
     {
-        period: "2025-12",
+        period: "2026.12",
+        title: "ICPC 2026 Yokohama Regional Contest",
+        description: "チームn0wc0wで横浜大会に参加し、3問正解で61チーム中52位でした。",
+        links: [
+            {
+                label: "大会公式",
+                url: "https://icpc.jp/2026/regional/",
+            },
+            {
+                label: "順位表（非公式）",
+                url: "https://icpcapac.solved.ac/2027/yokohama",
+            },
+        ],
+    },
+    {
+        period: "2026.07",
+        title: "ICPC 2026国内予選",
+        description: "チームn0wc0wで参加し、5問正解の74位で横浜大会に選抜されました。",
+        links: [
+            {
+                label: "公式結果",
+                url: "https://icpc.jp/2026/domestic/results/",
+            },
+        ],
+    },
+    {
+        period: "2025.12",
         title: "ICPC 2025 Yokohama Regional Contest",
         description:
             "チームKATUNIで横浜大会に参加し、63チーム中56位でした。",
@@ -153,7 +160,7 @@ export const activities: AboutItem[] = [
         ],
     },
     {
-        period: "2025-07",
+        period: "2025.07",
         title: "ICPC 2025国内予選",
         description:
             "MCCからチームKATUNIで参加し、6問正解の66位で横浜大会に選抜されました。",
@@ -169,23 +176,22 @@ export const activities: AboutItem[] = [
         ],
     },
     {
-        period: "2025-03",
+        period: "2025.03",
         title: "Extenject講習会",
         description:
             "MCCでUnityの依存性注入フレームワークExtenjectの講習会を実施し、資料を公開しました。",
         links: [
             {
-                label: "活動記録",
-                url: "https://github.com/kitashimauni/techblog/blob/main/content/posts/20250330-1/index.md",
+                label: "講習会の記録",
+                url: "https://tech.n-island.dev/posts/20250330-1/",
             },
             {
                 label: "講習資料",
                 url: "https://github.com/tuatmcc/ExtenjectLecture",
             },
-            {
-                label: "MCC公式サイト",
-                url: "https://tuatmcc.com/",
-            },
         ],
+    },
+    {
+        title: "応用情報技術者試験（AP）合格",
     },
 ];

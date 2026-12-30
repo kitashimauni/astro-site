@@ -1,0 +1,20 @@
+---
+import type { WorkImage } from "@data/portfolio";
+
+interface Props { image: WorkImage; }
+const { image } = Astro.props;
+---
+<img
+    class:list={["work-thumbnail", { portrait: image.height > image.width }]}
+    src={image.src}
+    alt={image.alt}
+    width={image.width}
+    height={image.height}
+    loading="lazy"
+    decoding="async"
+/>
+<style>
+    .work-thumbnail { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+    .work-thumbnail.portrait { object-position: center 18%; }
+    @media (max-width: 520px) { .work-thumbnail { max-width: 240px; } }
+</style>

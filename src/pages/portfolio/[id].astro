@@ -1,0 +1,96 @@
+---
+import SiteLayout from "@components/SiteLayout.astro";
+import { getWorkStatusLabel, workCategoryLabels, works, type Work } from "@data/portfolio";
+import { getTechnology } from "@data/technologies";
+
+export function getStaticPaths() {
+    return works.map((work) => ({ params: { id: work.id }, props: { work } }));
+}
+interface Props { work: Work; }
+const { work } = Astro.props;
+const sections = [
+    { label: "背景", text: work.background },
+    { label: "概要・手法", text: work.description },
+    { label: "担当", text: work.category === "Team Projects" ? work.contribution : undefined },
+    { label: "発表・出展", text: work.presentation },
+].filter((item) => item.text);
+---
+<SiteLayout title={work.title} description={work.summary} noindex={work.listed === false}>
+    <a class="back-link" href="/portfolio/">← すべての制作物</a>
+    <header class="page-title">
+        <p class="meta">{[workCategoryLabels[work.category], work.period, work.status !== "published" ? getWorkStatusLabel(work) : undefined].filter(Boolean).join(" · ")}</p>
+        <h1>{work.title}</h1>
+        <p class="lead">{work.summary}</p>
+    </header>
+    {work.images?.length ? (
+        <section class="section" aria-labelledby="images-title">
+            <h2 id="images-title">作品画像</h2>
+            <div class="section-body gallery">
+                {work.images.map((image) => (
+                    <figure class:list={[{ portrait: image.height > image.width }]}>
+                        <img src={image.src} alt={image.alt} width={image.width} height={image.height} decoding="async" />
+                        {(image.caption || image.source) && (
+                            <figcaption>
+                                {image.caption && <span>{image.caption}</span>}
+                                {image.source && <a href={image.source.url} target="_blank" rel="noopener noreferrer">出典：{image.source.label} <span aria-hidden="true">↗</span></a>}
+                            </figcaption>
+                        )}
+                    </figure>
+                ))}
+            </div>
+        </section>
+    ) : null}
+    {sections.map((section, i) => (
+        <section class="section" aria-labelledby={`detail-${i}`}>
+            <h2 id={`detail-${i}`}>{section.label}</h2>
+            <p class="section-body">{section.text}</p>
+        </section>
+    ))}
+    {work.publications?.length ? (
+        <section class="section" aria-labelledby="publications-title">
+            <h2 id="publications-title">公開論文</h2>
+            <ul class="section-body plain-list">
+                {work.publications.map((publication) => (
+                    <li class="list-row">
+                        <h3>{publication.title}</h3>
+                        <p>{publication.authors.join(", ")}</p>
+                        <p>{publication.venue}</p>
+                        <p><time datetime={publication.publishedAt}>{publication.publishedAt.replaceAll("-", ".")}</time></p>
+                        {publication.links?.length ? (
+                            <ul class="inline-links">{publication.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label ?? link.type} <span aria-hidden="true">↗</span></a></li>)}</ul>
+                        ) : null}
+                    </li>
+                ))}
+            </ul>
+        </section>
+    ) : null}
+    {work.technologies.length > 0 && (
+        <section class="section" aria-labelledby="technology-title">
+            <h2 id="technology-title">使用技術</h2>
+            <p class="section-body">{work.technologies.map((id) => getTechnology(id).name).join("、")}</p>
+        </section>
+    )}
+    {work.links?.length ? (
+        <section class="section" aria-labelledby="links-title">
+            <h2 id="links-title">関連リンク</h2>
+            <ul class="section-body inline-links">{work.links.map((link) => <li><a href={link.url} target="_blank" rel="noopener noreferrer">{link.label ?? link.type} <span aria-hidden="true">↗</span></a></li>)}</ul>
+        </section>
+    ) : null}
+    {work.comment?.trim() && (
+        <section class="section" aria-labelledby="comment-title">
+            <h2 id="comment-title">コメント</h2>
+            <p class="section-body work-comment">{work.comment}</p>
+        </section>
+    )}
+</SiteLayout>
+<style>
+    .back-link { font-size: .91rem; display: inline-block; margin-bottom: 20px; }
+    .meta { color: var(--secondary); font-size: .85rem; margin-bottom: 9px; }
+    .section-body { max-width: 680px; }
+    .work-comment { white-space: pre-wrap; }
+    .gallery { display: grid; gap: 24px; }
+    .gallery figure { min-width: 0; }
+    .gallery img { width: 100%; height: auto; }
+    .gallery .portrait img { max-width: 320px; }
+    .gallery figcaption { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; margin-top: 7px; color: var(--secondary); font-size: .82rem; }
+</style>

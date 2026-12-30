@@ -6,6 +6,26 @@ export interface TechnologyEntry {
 
 export const technologies = [
     {
+        id: "python",
+        name: "Python",
+        category: "Language",
+    },
+    {
+        id: "transformers",
+        name: "Transformers",
+        category: "Library",
+    },
+    {
+        id: "flask",
+        name: "Flask",
+        category: "Framework",
+    },
+    {
+        id: "amazon-rekognition",
+        name: "Amazon Rekognition",
+        category: "Computer Vision",
+    },
+    {
         id: "astro",
         name: "Astro",
         category: "Framework",

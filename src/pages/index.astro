@@ -1,408 +1,93 @@
 ---
-import Head from "@components/util/Head.astro";
-import Header from "@components/Header.astro";
-import Footer from "@components/util/Footer.astro";
-import "@styles/default.css";
+import SiteLayout from "@components/SiteLayout.astro";
+import WorkThumbnail from "@components/WorkThumbnail.astro";
+import { laboratory, profile } from "@data/about";
+import { getFeaturedWorks } from "@data/portfolio";
+import { getFeaturedLinks } from "@data/links";
 
-import iconImage from "public/img/icon.png";
-import { Image } from "astro:assets";
-import { profile } from "@data/about";
-import { getFeaturedWorks, getWorkStatusLabel } from "@data/portfolio";
-import { getLink, getLinkPath } from "@data/links";
-
-const featuredWorks = getFeaturedWorks();
-const blogLinks = (["tech-blog", "daily-blog"] as const).map((slug) => ({
-	...getLink(slug),
-	href: getLinkPath(slug),
-}));
-const externalLinks = (["github", "x"] as const).map((slug) => ({
-	...getLink(slug),
-	href: getLinkPath(slug),
-}));
+const featured = getFeaturedWorks();
+const research = featured.filter((work) => work.category === "Research");
+const projects = featured.filter((work) => work.category !== "Research");
+const detailsPath = (id: string) => `/portfolio/${id}/`;
 ---
-
+<SiteLayout title="kitashima.dev" description="KITASHIMAの個人サイト。研究、制作物、プロフィールを紹介します。">
+    <section class="intro" aria-labelledby="identity">
+        <div class="intro-heading">
+            <img class="avatar" src="/img/avatar.webp" width="76" height="76" alt="" />
+            <h1 id="identity">{profile.displayName}</h1>
+        </div>
+        <p class="introduction">{profile.introduction}</p>
+        <p class="labline">
+            <a href={laboratory.url} target="_blank" rel="noopener noreferrer">{laboratory.name}</a>
+            <span>{laboratory.since}–</span>
+        </p>
+        <ul class="inline-links" aria-label="主要外部リンク">
+            {getFeaturedLinks().map((link) => (
+                <li><a href={link.destination} target="_blank" rel="noopener noreferrer">{link.label} <span aria-hidden="true">↗</span></a></li>
+            ))}
+        </ul>
+    </section>
+    <section class="section" id="research" aria-labelledby="research-title">
+        <h2 id="research-title">Research</h2>
+        <div class="section-body">
+            {research.map((work) => (
+                <article class="research-item dated-row">
+                    <span class="date">{work.period}</span>
+                    <div class="research-copy">
+                        <h3><a class="title-link" href={detailsPath(work.id)}>{work.title}</a></h3>
+                        <p>{work.description ?? work.summary}</p>
+                        {work.publications?.map((publication) => (
+                            <div class="publication">
+                                <p class="paper-venue">{publication.venue}</p>
+                                {publication.links?.[0] ? (
+                                    <a class="paper-title" href={publication.links[0].url} target="_blank" rel="noopener noreferrer">{publication.title}{"\u00a0"}<span aria-hidden="true">↗</span></a>
+                                ) : <p class="paper-title">{publication.title}</p>}
+                                <p class="paper-year">{publication.publishedAt.slice(0, 4)}</p>
+                            </div>
+                        ))}
+                    </div>
+                </article>
+            ))}
+        </div>
+    </section>
+    <section class="section" id="works" aria-labelledby="works-title">
+        <h2 id="works-title">Works</h2>
+        <div class="section-body">
+            <ul class="plain-list">
+                {projects.map((work) => (
+                    <li class="list-row dated-row">
+                        <span class="date">{work.period}</span>
+                        <div class:list={["work-summary", { "has-thumbnail": work.images?.length }]}>
+                            <div>
+                                <h3><a class="title-link" href={detailsPath(work.id)}>{work.title} <span class="arrow" aria-hidden="true">→</span></a></h3>
+                                <p>{work.summary}</p>
+                            </div>
+                            {work.images?.[0] && <WorkThumbnail image={work.images[0]} />}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+            <a class="all-works" href="/portfolio/">すべての制作物 <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+</SiteLayout>
 <style>
-	body {
-		background:
-			radial-gradient(
-				circle at top left,
-				rgba(220, 252, 231, 0.9),
-				transparent 30%
-			),
-			linear-gradient(180deg, #f8fffb 0%, #ffffff 48%, #f5f7fb 100%);
-		min-height: 100vh;
-	}
-	.home-page {
-		max-width: 1120px;
-		margin: 0 auto;
-		padding: 56px 24px 96px;
-		color: #1f2937;
-	}
-	.hero {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: center;
-		gap: 48px;
-		padding: 24px 0 72px;
-	}
-	.hero-copy {
-		max-width: 720px;
-	}
-	.eyebrow {
-		display: inline-flex;
-		align-items: center;
-		padding: 7px 13px;
-		border-radius: 999px;
-		background: #dcfce7;
-		color: #166534;
-		font-size: 0.85rem;
-		font-weight: 700;
-		letter-spacing: 0.02em;
-	}
-	.hero h1 {
-		margin: 18px 0 24px;
-		color: #0f172a;
-		font-size: clamp(2.7rem, 8vw, 5.2rem);
-		line-height: 1.05;
-		letter-spacing: -0.04em;
-	}
-	.hero-lead {
-		max-width: 680px;
-		margin: 0;
-		color: #334155;
-		font-size: 1.12rem;
-		line-height: 1.9;
-	}
-	.profile-facts {
-		display: grid;
-		gap: 6px;
-		margin-top: 24px;
-		color: #475569;
-		font-size: 0.95rem;
-		line-height: 1.7;
-	}
-	.profile-facts span::before {
-		content: "";
-		display: inline-block;
-		width: 7px;
-		height: 7px;
-		margin: 0 9px 2px 0;
-		border-radius: 50%;
-		background: #16a34a;
-	}
-	.hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 12px;
-		margin-top: 30px;
-	}
-	.button,
-	.section-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 8px;
-		border-radius: 999px;
-		font-weight: 700;
-		text-decoration: none;
-		transition:
-			transform 0.2s ease,
-			background-color 0.2s ease,
-			color 0.2s ease;
-	}
-	.button {
-		padding: 12px 18px;
-		background: #0f172a;
-		color: #ffffff;
-	}
-	.button.secondary {
-		background: #ffffff;
-		color: #166534;
-		border: 1px solid #bbf7d0;
-	}
-	.button:hover,
-	.button:focus-visible,
-	.section-link:hover,
-	.section-link:focus-visible,
-	.guide-link:hover,
-	.guide-link:focus-visible {
-		transform: translateY(-2px);
-	}
-	.button:hover,
-	.button:focus-visible {
-		background: #1e293b;
-	}
-	.button.secondary:hover,
-	.button.secondary:focus-visible {
-		background: #f0fdf4;
-	}
-	.hero-icon {
-		width: clamp(150px, 22vw, 220px);
-		height: clamp(150px, 22vw, 220px);
-		border: 5px solid rgba(22, 101, 52, 0.16);
-		border-radius: 50%;
-		object-fit: cover;
-		box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
-	}
-	.home-section {
-		margin-top: 56px;
-	}
-	.section-heading {
-		display: flex;
-		align-items: end;
-		justify-content: space-between;
-		gap: 20px;
-		margin-bottom: 20px;
-	}
-	.section-heading h2,
-	.guide-card h2 {
-		margin: 12px 0 0;
-		color: #0f172a;
-		font-size: clamp(1.55rem, 3vw, 2rem);
-	}
-	.section-link {
-		flex-shrink: 0;
-		padding: 8px 0;
-		color: #166534;
-	}
-	.featured-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-		gap: 18px;
-	}
-	.featured-card,
-	.guide-card {
-		border: 1px solid #dbe3ea;
-		border-radius: 18px;
-		background: rgba(255, 255, 255, 0.86);
-		box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
-	}
-	.featured-card {
-		display: flex;
-		flex-direction: column;
-		min-height: 220px;
-		padding: 22px;
-	}
-	.work-meta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 8px;
-		color: #64748b;
-		font-size: 0.8rem;
-		font-weight: 700;
-		letter-spacing: 0.03em;
-		text-transform: uppercase;
-	}
-	.work-meta span + span::before {
-		content: "•";
-		margin-right: 8px;
-		color: #94a3b8;
-	}
-	.featured-card h3 {
-		margin: 16px 0 10px;
-		color: #0f172a;
-		font-size: 1.15rem;
-		line-height: 1.45;
-	}
-	.featured-card p {
-		margin: 0;
-		color: #475569;
-		line-height: 1.75;
-	}
-	.work-link {
-		margin-top: auto;
-		padding-top: 22px;
-		color: #166534;
-		font-weight: 700;
-		text-decoration: none;
-	}
-	.home-guides {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 18px;
-	}
-	.guide-card {
-		padding: 24px;
-	}
-	.guide-list {
-		display: grid;
-		gap: 10px;
-		padding: 0;
-		margin: 22px 0 0;
-		list-style: none;
-	}
-	.guide-link {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 20px;
-		padding: 14px 0;
-		border-bottom: 1px solid #e2e8f0;
-		color: #0f172a;
-		text-decoration: none;
-		transition: transform 0.2s ease;
-	}
-	.guide-link span {
-		display: grid;
-		gap: 4px;
-	}
-	.guide-link strong {
-		font-size: 1rem;
-	}
-	.guide-link small {
-		color: #64748b;
-		font-size: 0.88rem;
-		line-height: 1.5;
-	}
-	.guide-link b {
-		color: #166534;
-		font-size: 1.2rem;
-	}
-	.guide-more {
-		display: inline-block;
-		margin-top: 16px;
-		color: #166534;
-		font-weight: 700;
-		text-decoration: none;
-	}
-	@media (max-width: 860px) {
-		.featured-grid {
-			grid-template-columns: 1fr;
-		}
-		.featured-card {
-			min-height: auto;
-		}
-	}
-	@media (max-width: 680px) {
-		.home-page {
-			padding-top: 32px;
-		}
-		.hero {
-			grid-template-columns: 1fr;
-			gap: 28px;
-			padding-bottom: 40px;
-		}
-		.hero-icon {
-			order: -1;
-			width: 120px;
-			height: 120px;
-		}
-		.section-heading {
-			align-items: start;
-			flex-direction: column;
-			gap: 8px;
-		}
-		.home-guides {
-			grid-template-columns: 1fr;
-		}
-	}
+    .intro { display: grid; gap: 15px; margin-bottom: 42px; }
+    .intro-heading { display: flex; align-items: center; gap: 22px; }
+    .avatar { width: 76px; height: 76px; object-fit: cover; border-radius: 50%; flex: none; }
+    h1 { font-size: clamp(2.05rem, 6vw, 3.6rem); line-height: 1; letter-spacing: -.055em; }
+    .introduction { max-width: 650px; font-size: 1.04rem; line-height: 1.85; }
+    .labline { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; font-size: .91rem; color: var(--secondary); }
+    .labline span { font-variant-numeric: tabular-nums; }
+    .research-item h3 { font-size: 1.23rem; }
+    .research-copy > p { margin-top: 8px; color: var(--secondary); font-size: .94rem; }
+    .publication { margin-top: 18px; padding-left: 15px; border-left: 2px solid var(--rule); font-size: .88rem; }
+    .paper-venue, .paper-year { color: var(--secondary); font-size: .82rem; }
+    .paper-title { font-weight: 500; }
+    .paper-year { margin-top: 3px; }
+    .research-item + .research-item { margin-top: 23px; }
+    .arrow { color: var(--secondary); font-size: .85em; font-weight: 400; }
+    .all-works { display: inline-block; margin-top: 12px; font-size: .91rem; }
+    @media (max-width: 900px) { .intro { margin-bottom: 32px; } }
+    @media (max-width: 380px) { .intro-heading { gap: 12px; } .avatar { width: 60px; height: 60px; } }
 </style>
-
-<html lang="ja">
-	<Head
-		title="kitashima.dev"
-		description={`${profile.displayName}の研究・制作物・外部リンクをまとめた個人サイトです。`}
-	/>
-	<body>
-		<Header />
-		<main class="home-page">
-			<section class="hero" aria-labelledby="home-title">
-				<div class="hero-copy">
-					<span class="eyebrow">Research &amp; Software</span>
-					<h1 id="home-title">{profile.displayName}</h1>
-					<p class="hero-lead">{profile.introduction}</p>
-					<div class="profile-facts">
-						<span>{profile.affiliation}</span>
-						<span>{profile.laboratory}</span>
-					</div>
-					<div class="hero-actions">
-						<a class="button" href="/about/">Aboutを見る <span aria-hidden="true">→</span></a>
-						<a class="button secondary" href="/portfolio/">Portfolioを見る <span aria-hidden="true">→</span></a>
-					</div>
-				</div>
-				<Image src={iconImage} alt={`${profile.displayName}のアイコン`} class="hero-icon" />
-			</section>
-
-			<section class="home-section" aria-labelledby="featured-title">
-				<div class="section-heading">
-					<div>
-						<span class="eyebrow">Featured Research / Works</span>
-						<h2 id="featured-title">代表的な研究・制作物</h2>
-					</div>
-					<a class="section-link" href="/portfolio/">すべての制作物を見る <span aria-hidden="true">→</span></a>
-				</div>
-				<div class="featured-grid">
-					{
-						featuredWorks.map((work) => (
-							<article class="featured-card">
-								<div class="work-meta">
-									<span>{work.category}</span>
-									<span>{getWorkStatusLabel(work)}</span>
-								</div>
-								<h3>{work.title}</h3>
-								<p>{work.summary}</p>
-								<a class="work-link" href={`/portfolio/#work-${work.id}`}>
-									Portfolioで詳細を見る <span aria-hidden="true">→</span>
-								</a>
-							</article>
-						))
-					}
-				</div>
-			</section>
-
-			<section class="home-section home-guides" aria-label="案内">
-				<article class="guide-card">
-					<span class="eyebrow">Blog</span>
-					<h2>書いたもの・日々の記録</h2>
-					<ul class="guide-list">
-						{
-							blogLinks.map((link) => (
-								<li>
-									<a
-										class="guide-link"
-										href={link.href}
-										target="_blank"
-										rel="noreferrer"
-									>
-										<span>
-											<strong>{link.label}</strong>
-											<small>{link.description}</small>
-										</span>
-										<b aria-hidden="true">↗</b>
-									</a>
-								</li>
-							))
-						}
-					</ul>
-					<a class="guide-more" href="/blog/">ブログの案内を見る <span aria-hidden="true">→</span></a>
-				</article>
-
-				<article class="guide-card">
-					<span class="eyebrow">External Links</span>
-					<h2>活動場所・プロフィール</h2>
-					<ul class="guide-list">
-						{
-							externalLinks.map((link) => (
-								<li>
-									<a
-										class="guide-link"
-										href={link.href}
-										target="_blank"
-										rel="noreferrer"
-									>
-										<span>
-											<strong>{link.label}</strong>
-											<small>{link.description}</small>
-										</span>
-										<b aria-hidden="true">↗</b>
-									</a>
-								</li>
-							))
-						}
-					</ul>
-					<a class="guide-more" href="/links/">リンク一覧を見る <span aria-hidden="true">→</span></a>
-				</article>
-			</section>
-		</main>
-		<Footer />
-	</body>
-</html>
