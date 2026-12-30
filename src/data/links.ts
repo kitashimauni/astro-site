@@ -45,3 +45,7 @@ export const getLink = (slug: LinkSlug): LinkEntry => {
 };
 
 export const getLinkPath = (slug: LinkSlug): string => `/links/${slug}/`;
+
+// Homeに載せる主要リンク。全リンクは /links/ に表示する。
+export const featuredLinkSlugs = ["github", "x", "tech-blog"] as const satisfies readonly LinkSlug[];
+export const getFeaturedLinks = () => featuredLinkSlugs.map(getLink);
