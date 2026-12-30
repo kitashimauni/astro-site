@@ -68,6 +68,16 @@ export interface WorkAvailability {
     distribution?: "public" | "private" | "none";
 }
 
+export interface WorkImage {
+    /** 自サイトで配信する画像へのパス。 */
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    caption?: string;
+    source?: { label: string; url: string };
+}
+
 export interface Work {
     id: string;
     title: string;
@@ -84,7 +94,8 @@ export interface Work {
     contribution?: string;
     /** 学会・イベントでの発表、出展などの実績。 */
     presentation?: string;
-    images?: string[];
+    /** 先頭の1枚をHome・Worksで使用し、詳細では全画像を表示する。 */
+    images?: WorkImage[];
     links?: WorkLink[];
     publications?: Publication[];
     availability: WorkAvailability;
@@ -223,6 +234,24 @@ export const works: Work[] = [
             "Joy-Conを魔法の杖に見立て、振って魔法を撃ち合う対戦ゲームです。",
         contribution:
             "Unity側のモデル取得・ゲームへの読み込み、タイトル画面のUIと状態管理、設定・依存関係の管理、魔法の処理やネットワーク同期の改善を担当し、チームメンバーの開発もサポートしました。",
+        images: [
+            {
+                src: "/img/works/spell-rush-title.jpg",
+                alt: "SPELL RUSHのタイトルロゴ",
+                width: 1129,
+                height: 637,
+                caption: "タイトル画面",
+                source: { label: "MCC公式X", url: "https://x.com/TUATMCC/status/1988926901885542742" },
+            },
+            {
+                src: "/img/works/spell-rush-game.jpg",
+                alt: "魔法使いのキャラクターとゲームの背景",
+                width: 1081,
+                height: 606,
+                caption: "ゲーム画面",
+                source: { label: "MCC公式X", url: "https://x.com/TUATMCC/status/1988926901885542742" },
+            },
+        ],
         availability: {
             repository: "private",
             demo: "none",
@@ -257,6 +286,16 @@ export const works: Work[] = [
                 url: "https://github.com/tuatmcc/SchoolFestival2024_Frontend",
             },
         ],
+        images: [
+            {
+                src: "/img/works/ricoshot-poster.jpg",
+                alt: "RicoShotのロゴを載せた農工祭の告知ポスター",
+                width: 1460,
+                height: 2048,
+                caption: "2024年度農工祭の告知ポスター",
+                source: { label: "MCC公式X", url: "https://x.com/TUATMCC/status/1854431248997048443" },
+            },
+        ],
         availability: {
             repository: "public",
             demo: "none",
@@ -287,6 +326,16 @@ export const works: Work[] = [
                 url: "https://youtu.be/xRYd8dV40Ic?t=11124",
             },
         ],
+        images: [
+            {
+                src: "/img/works/who-is-intro.jpg",
+                alt: "顔を絵文字で隠したデモ画像とWho is?の使い方を載せた紹介スライド",
+                width: 1024,
+                height: 576,
+                caption: "アプリの紹介スライド",
+                source: { label: "MCC公式X", url: "https://x.com/TUATMCC/status/1829832473460752714" },
+            },
+        ],
         availability: {
             repository: "private",
             demo: "none",
@@ -310,6 +359,24 @@ export const works: Work[] = [
             {
                 type: "GitHub",
                 url: "https://github.com/tuatmcc/BeABachelor",
+            },
+        ],
+        images: [
+            {
+                src: "/img/works/be-a-bachelor-video-thumbnail.jpg",
+                alt: "単位獲得時のゲームキャラクター",
+                width: 1200,
+                height: 675,
+                caption: "告知動画のサムネイル",
+                source: { label: "MCC公式X", url: "https://x.com/TUATMCC/status/1791041039433941067" },
+            },
+            {
+                src: "/img/works/be-a-bachelor-frame-02.jpg",
+                alt: "留年と表示されたゲームの終了演出",
+                width: 1280,
+                height: 720,
+                caption: "告知動画の一場面",
+                source: { label: "MCC公式X", url: "https://x.com/TUATMCC/status/1791041039433941067" },
             },
         ],
         availability: {
@@ -342,6 +409,16 @@ export const works: Work[] = [
                 type: "Reference",
                 label: "MCC公式の展示記録",
                 url: "https://tuatmcc.com/posts/2023-11-10-nokosai/",
+            },
+        ],
+        images: [
+            {
+                src: "/img/works/avoid-game.jpg",
+                alt: "ネオンの街を走る2体のゲームキャラクター",
+                width: 1780,
+                height: 888,
+                caption: "ゲーム画面",
+                source: { label: "MCC公式X", url: "https://x.com/TUATMCC/status/1722620350977220726" },
             },
         ],
         availability: {
@@ -742,6 +819,23 @@ export const validateWorks = (items: readonly Work[]): void => {
                 errors.push(
                     `Undefined technology id "${technologyId}" in work "${work.id}"`,
                 );
+            }
+        }
+
+        for (const [index, image] of (work.images ?? []).entries()) {
+            const context = `Work "${work.id}" image ${index + 1}`;
+            if (!/^\/img\/works\/[a-z0-9-]+\.(?:jpe?g|png|webp|avif)$/i.test(image.src)) {
+                errors.push(`${context} must use a local image under /img/works/: ${image.src}`);
+            }
+            if (!image.alt.trim()) {
+                errors.push(`${context} must have alternative text`);
+            }
+            if (![image.width, image.height].every((value) => Number.isSafeInteger(value) && value > 0)) {
+                errors.push(`${context} must have positive integer dimensions`);
+            }
+            if (image.source) {
+                if (!image.source.label.trim()) errors.push(`${context} must have a source label`);
+                errors.push(...validateLink({ type: "Reference", url: image.source.url }, context));
             }
         }
 

@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "@components/SiteLayout.astro";
+import WorkThumbnail from "@components/WorkThumbnail.astro";
 import { getFeaturedWorks, getListedWorks, workCategoryLabels, works, type WorkCategory } from "@data/portfolio";
 const groups: { id: string; category: WorkCategory }[] = [
     { id: "research", category: "Research" },
@@ -20,11 +21,16 @@ const selectedIds = new Set(getFeaturedWorks().map((work) => work.id));
                 <ul class="plain-list section-body">
                     {items.map((work) => (
                         <li class="list-row" id={`work-${work.id}`}>
-                            <div class="work-heading">
-                                <h3><a class="title-link" href={`/portfolio/${work.id}/`} data-work-detail>{work.title} <span class="arrow" aria-hidden="true">→</span></a></h3>
-                                {work.period && <span class="date">{work.period}</span>}
+                            <div class:list={["work-summary", { "has-thumbnail": work.images?.length }]}>
+                                <div>
+                                    <div class="work-heading">
+                                        <h3><a class="title-link" href={`/portfolio/${work.id}/`} data-work-detail>{work.title} <span class="arrow" aria-hidden="true">→</span></a></h3>
+                                        {work.period && <span class="date">{work.period}</span>}
+                                    </div>
+                                    <p>{work.summary}</p>
+                                </div>
+                                {work.images?.[0] && <WorkThumbnail image={work.images[0]} />}
                             </div>
-                            <p>{work.summary}</p>
                         </li>
                     ))}
                 </ul>

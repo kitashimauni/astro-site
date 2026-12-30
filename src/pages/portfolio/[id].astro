@@ -22,6 +22,24 @@ const sections = [
         <h1>{work.title}</h1>
         <p class="lead">{work.summary}</p>
     </header>
+    {work.images?.length ? (
+        <section class="section" aria-labelledby="images-title">
+            <h2 id="images-title">作品画像</h2>
+            <div class="section-body gallery">
+                {work.images.map((image) => (
+                    <figure class:list={[{ portrait: image.height > image.width }]}>
+                        <img src={image.src} alt={image.alt} width={image.width} height={image.height} decoding="async" />
+                        {(image.caption || image.source) && (
+                            <figcaption>
+                                {image.caption && <span>{image.caption}</span>}
+                                {image.source && <a href={image.source.url} target="_blank" rel="noopener noreferrer">出典：{image.source.label} <span aria-hidden="true">↗</span></a>}
+                            </figcaption>
+                        )}
+                    </figure>
+                ))}
+            </div>
+        </section>
+    ) : null}
     {sections.map((section, i) => (
         <section class="section" aria-labelledby={`detail-${i}`}>
             <h2 id={`detail-${i}`}>{section.label}</h2>
@@ -70,4 +88,9 @@ const sections = [
     .meta { color: var(--secondary); font-size: .85rem; margin-bottom: 9px; }
     .section-body { max-width: 680px; }
     .work-comment { white-space: pre-wrap; }
+    .gallery { display: grid; gap: 24px; }
+    .gallery figure { min-width: 0; }
+    .gallery img { width: 100%; height: auto; }
+    .gallery .portrait img { max-width: 320px; }
+    .gallery figcaption { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; margin-top: 7px; color: var(--secondary); font-size: .82rem; }
 </style>

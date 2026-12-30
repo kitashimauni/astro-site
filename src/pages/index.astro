@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "@components/SiteLayout.astro";
+import WorkThumbnail from "@components/WorkThumbnail.astro";
 import { laboratory, profile } from "@data/about";
 import { getFeaturedWorks } from "@data/portfolio";
 import { getFeaturedLinks } from "@data/links";
@@ -53,9 +54,12 @@ const detailsPath = (id: string) => `/portfolio/${id}/`;
                 {projects.map((work) => (
                     <li class="list-row dated-row">
                         <span class="date">{work.period}</span>
-                        <div>
-                            <h3><a class="title-link" href={detailsPath(work.id)}>{work.title} <span class="arrow" aria-hidden="true">→</span></a></h3>
-                            <p>{work.summary}</p>
+                        <div class:list={["work-summary", { "has-thumbnail": work.images?.length }]}>
+                            <div>
+                                <h3><a class="title-link" href={detailsPath(work.id)}>{work.title} <span class="arrow" aria-hidden="true">→</span></a></h3>
+                                <p>{work.summary}</p>
+                            </div>
+                            {work.images?.[0] && <WorkThumbnail image={work.images[0]} />}
                         </div>
                     </li>
                 ))}
