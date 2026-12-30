@@ -14,7 +14,8 @@ export const workCategories = [
 
 export type WorkCategory = (typeof workCategories)[number];
 
-export const workStatuses = ["published", "in-development", "archived"] as const;
+// record-only: 紹介文のみ公開し、作品本体の公開や完成・配布を主張しない制作実績。
+export const workStatuses = ["published", "in-development", "archived", "record-only"] as const;
 
 export type WorkStatus = (typeof workStatuses)[number];
 
@@ -22,6 +23,7 @@ export const workStatusLabels: Record<WorkStatus, string> = {
     published: "公開中",
     "in-development": "開発中",
     archived: "過去作品",
+    "record-only": "紹介のみ",
 };
 
 export const portfolioWorkIds = {
@@ -34,6 +36,7 @@ export const workLinkTypes = [
     "Website",
     "Paper",
     "Distribution",
+    "Reference",
 ] as const;
 
 export type WorkLinkType = (typeof workLinkTypes)[number];
@@ -175,6 +178,124 @@ export const works: Work[] = [
             repository: "none",
             demo: "none",
             distribution: "none",
+        },
+    },
+    {
+        id: "spell-rush",
+        title: "SPELL RUSH",
+        summary:
+            "魔法の杖を使って対戦するゲーム。2025年度農工祭に向けてMCCで共同制作。",
+        category: "Team Projects",
+        period: "2025",
+        status: "record-only",
+        featured: true,
+        technologies: ["unity", "csharp", "extenject", "unitask", "r3", "netcode-for-gameobjects"],
+        topics: ["ゲーム制作", "マルチプレイ", "魔法対戦"],
+        description:
+            "魔法の杖を選んで、魔法を使う対戦ゲームです。",
+        contribution:
+            "Unity側のモデル取得・ゲームへの読み込み、タイトル画面のUIと状態管理、設定・依存関係の管理、魔法の処理やネットワーク同期の改善を担当しました。",
+        availability: {
+            repository: "private",
+            demo: "none",
+        },
+    },
+    {
+        id: "ricoshot",
+        title: "RicoShot",
+        summary:
+            "跳ね返るグミを投げ合うマルチプレイシューティングゲーム。2024年度農工祭に向けてMCCで共同制作。",
+        category: "Team Projects",
+        period: "2024",
+        status: "published",
+        featured: true,
+        technologies: ["unity", "csharp", "extenject", "netcode-for-gameobjects", "supabase", "unitask", "r3"],
+        topics: ["ゲーム制作", "マルチプレイ", "シューティング"],
+        description:
+            "Webで作成したキャラクターをゲーム内に反映し、対戦を楽しめるゲームです。Unity側はサーバー・クライアント構成で動作します。",
+        contribution:
+            "Unity側のゲーム基盤・マルチプレイ処理、ゲーム中の状態管理、弾の同期、Supabaseとの連携、スコア・キャラクター表示などの設計・実装を担当しました。",
+        results:
+            "MCCの共同制作物として2024年度農工祭に出展。",
+        links: [
+            {
+                type: "GitHub",
+                label: "Unity側リポジトリ",
+                url: "https://github.com/tuatmcc/SchoolFestival2024_Unity",
+            },
+            {
+                type: "GitHub",
+                label: "Web側リポジトリ",
+                url: "https://github.com/tuatmcc/SchoolFestival2024_Frontend",
+            },
+            {
+                type: "Reference",
+                label: "チームメンバーの制作記録",
+                url: "https://blog.ojii3.dev/2025-02-06-0",
+            },
+        ],
+        availability: {
+            repository: "public",
+            demo: "none",
+        },
+    },
+    {
+        id: "be-a-bachelor",
+        title: "Be A Bachelor",
+        summary:
+            "単位を集めて留年を回避するゲーム。2024年度新歓・工学部祭に向けてMCCで共同制作。",
+        category: "Team Projects",
+        period: "2024",
+        status: "published",
+        featured: true,
+        technologies: ["unity", "csharp", "extenject", "unitask"],
+        topics: ["ゲーム制作", "キャラクター操作", "通信対戦"],
+        description:
+            "キャラクターを操作して単位を集めるゲームです。対戦プレイにも対応しました。",
+        contribution:
+            "Unityプロジェクトの初期構築、ゲーム状態管理、プレイシーン、プレイヤー操作、アイテム取得、スタミナ表示、通信処理の設計・実装や修正を担当しました。",
+        links: [
+            {
+                type: "GitHub",
+                url: "https://github.com/tuatmcc/BeABachelor",
+            },
+        ],
+        availability: {
+            repository: "public",
+            demo: "none",
+        },
+    },
+    {
+        id: "avoid-game",
+        title: "AvoidGame",
+        summary:
+            "全身の動きで障害物を避け、アイテムを集めるモーションキャプチャゲーム。2023年度農工祭に向けてMCCで共同制作。",
+        category: "Team Projects",
+        period: "2023",
+        status: "published",
+        featured: true,
+        technologies: ["unity", "csharp", "extenject", "mediapipe"],
+        topics: ["ゲーム制作", "モーションキャプチャ", "骨格推定"],
+        description:
+            "Webカメラを使った骨格推定の結果をゲーム内のキャラクターに反映し、体を動かして遊ぶゲームです。",
+        contribution:
+            "Unity側のシーン遷移、ゲーム進行・状態管理、プレイシーン、アイテム処理、キャラクターへの姿勢反映、オーディオ管理などの設計・実装を担当しました。",
+        results:
+            "MCCの共同制作物として2023年度農工祭に出展。",
+        links: [
+            {
+                type: "GitHub",
+                url: "https://github.com/tuatmcc/AvoidGame",
+            },
+            {
+                type: "Reference",
+                label: "MCC公式の展示記録",
+                url: "https://tuatmcc.com/posts/2023-11-10-nokosai/",
+            },
+        ],
+        availability: {
+            repository: "public",
+            demo: "none",
         },
     },
     {
