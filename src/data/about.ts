@@ -100,8 +100,8 @@ export const timeline: TimelineEntry[] = [
             "学部時代から所属しています。",
         links: [
             {
-                label: "研究室メンバー・研究テーマ",
-                url: "https://katfuji.lab.tuat.ac.jp/member.html",
+                label: "研究室公式サイト",
+                url: "https://katfuji.lab.tuat.ac.jp/",
             },
         ],
     },
